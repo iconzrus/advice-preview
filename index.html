@@ -832,6 +832,21 @@ img, svg { display: block; }
 }
 .scene--it .btn--ghost:not(:hover) { background: var(--paper-cream); }
 
+/* Expanded navigation and compact home copy */
+@media (min-width:1301px) and (max-width:1500px) {
+  .nav { gap: clamp(16px, calc(6vw - 61px), 30px); }
+  .header__row { column-gap: 15px; }
+}
+@media (max-width:520px) {
+  .nav a { font-size: clamp(13px, 3.55vw, 16px); min-height: 40px; display: inline-flex; align-items:center; }
+}
+@media (max-width:360px) {
+  .nav a { font-size: 12.8px; }
+}
+.scene--home .lede { text-wrap: balance; }
+@media (max-width:360px) { .scene--home .lede { font-size: 16px; } }
+#bulletin:focus { outline: none; }
+
 /* ---------- Our services / paper folders ---------- */
 .services {
   background: var(--white);
@@ -2607,96 +2622,6 @@ details:not([open]) > :not(summary) {
 
 .pack-sheet[aria-hidden='true'] > * { display: none; }
 
-
-/* The tab belongs to the open page. The street and buildings stay still. */
-.ledger-tab {
-  --tilt: -4deg;
-  position: absolute;
-  z-index: 3;
-  left: 74%;
-  bottom: 7.5%;
-  transform: translateX(-50%) rotate(var(--tilt));
-  color: var(--ink);
-  display: block;
-  isolation: isolate;
-  font-size: clamp(15px, 1.34vw, 23px);
-  border-radius: 6px;
-  box-shadow: 0 10px 14px rgb(81 58 18 / 34%);
-  -webkit-tap-highlight-color: transparent;
-}
-.ledger-tab::before,
-.ledger-tab::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #fff9e9;
-  border: 1px solid #d5b26c;
-  border-radius: 5px;
-  transform: translate(-2%, 4%) rotate(-3deg);
-}
-.ledger-tab::after { transform: translate(1%, 3%) rotate(2.5deg); background: #fef5c3; }
-.ledger-tab__card {
-  display: flex;
-  align-items: center;
-  gap: 1em;
-  position: relative;
-  background: linear-gradient(119deg, #ffce67 0%, #ffe396 42%, #ffd065);
-  border: 1px solid #e1a038;
-  border-radius: 5px;
-  box-shadow: inset 0 1px 1px #fff5c8, 0 1px 3px #a76c234d;
-  padding: .78em .88em .8em 2.5em;
-}
-.ledger-tab__clip {
-  position: absolute;
-  width: 2.1em;
-  top: -1.05em;
-  left: .32em;
-  transform: rotate(3deg);
-  filter: drop-shadow(1px 2px 1px rgb(106 69 12 / 34%));
-}
-.ledger-tab__text { display: grid; gap: .19em; line-height: 1.17; white-space: nowrap; }
-.ledger-tab__text small { color: #534114; font-weight: 500; font-size: .735em; }
-.ledger-tab__text strong { font-weight: 660; letter-spacing: -.028em; font-size: 1.063em; }
-.ledger-tab__arrow {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 1.85em;
-  height: 1.85em;
-  background: #07554a;
-  color: white;
-}
-.ledger-tab__arrow svg { width: 1em; height: 1em; }
-.ledger-tab:focus-visible { outline: 3px solid #023e36; outline-offset: 9px; }
-.ledger-tab:is(:hover,:focus-visible) .ledger-tab__arrow { background: #006a5c; }
-@media (prefers-reduced-motion:no-preference) {
-  .ledger-tab__card, .ledger-tab::before, .ledger-tab::after { transition: transform 240ms cubic-bezier(.23,1,.32,1); }
-  .ledger-tab:is(:hover,:focus-visible) .ledger-tab__card { transform: translateY(-.33em) rotate(2deg); }
-  .ledger-tab:is(:hover,:focus-visible)::before { transform: translate(-4%, 6%) rotate(-6deg); }
-  .ledger-tab:active .ledger-tab__card { transform: translateY(1px); }
-}
-@media (min-width:1301px) and (max-width:1500px) {
-  .nav { gap: clamp(16px, calc(6vw - 61px), 30px); }
-  .header__row { column-gap: 15px; }
-}
-@media (max-width:1023px) {
-  .ledger-tab { left: 58%; bottom: 5.75vw; font-size: clamp(14px, 2.8vw, 20px); }
-}
-@media (max-width:520px) {
-  .nav a { font-size: clamp(13px, 3.55vw, 16px); min-height: 40px; display: inline-flex; align-items:center; }
-  .ledger-tab { left: 58%; font-size: 14px; bottom: 6.3vw; }
-  .ledger-tab__card { gap: .75em; padding: .59em .72em .6em 2em; }
-  .ledger-tab__clip { width: 1.85em; top: -.83em; left: .12em; }
-  .ledger-tab__text small { font-size: .795em; }
-}
-@media (max-width:360px) {
-  .nav a { font-size: 12.8px; }
-  .ledger-tab { left: 55%; bottom: 5.7vw; }
-}
-.scene--home .lede { text-wrap: balance; }
-@media (max-width:360px) { .scene--home .lede { font-size: 16px; } }
-#bulletin:focus { outline: none; }
 
 /* ---------- Bulletin: accountant desk, tear-off calendar and news ---------- */
 .bulletin {
@@ -5329,23 +5254,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
           <div class="scene__media scene__media--home" aria-hidden="true"></div>
-          <a class="ledger-tab" href="#reconcile" id="ledger-tab" aria-label="Сверить оплаты на примере трёх счетов и четырёх платежей">
-            <span class="ledger-tab__card">
-              <svg class="ledger-tab__clip" aria-hidden="true" viewBox="0 0 44 58" fill="none" stroke-linecap="round">
-                <defs>
-                  <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="7" y1="6" x2="35" y2="55">
-                    <stop stop-color="#876029"/><stop offset=".18" stop-color="#ffeaaa"/>
-                    <stop offset=".33" stop-color="#e2a148"/><stop offset=".7" stop-color="#915721"/>
-                    <stop offset=".84" stop-color="#fde59e"/><stop offset="1" stop-color="#ac7422"/>
-                  </linearGradient>
-                </defs>
-                <path d="M8 20V15a11 11 0 0 1 22 0v25a8 8 0 0 1-16 0V18a5 5 0 0 1 10 0v16" stroke="#875315" stroke-width="4"/>
-                <path d="M8 20V15a11 11 0 0 1 22 0v25a8 8 0 0 1-16 0V18a5 5 0 0 1 10 0v16" stroke="url(#wire)" stroke-width="3"/>
-              </svg>
-              <span class="ledger-tab__text"><small>3 счёта, 4 платежа</small><strong>Сверить оплаты</strong></span>
-              <span class="ledger-tab__arrow"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6.5 15 12l-7 5.5"/></svg></span>
-            </span>
-          </a>
         </section>
 
         <section class="scene scene--it" data-scene="it" aria-labelledby="it-title" aria-hidden="true" inert>
@@ -7498,9 +7406,6 @@ const agencyRates = {
         return;
       }
       clearFlight();
-      // A quick second tap should measure the settled sheet, even as it opens.
-      var folder = root.querySelector(".match__stage");
-      if (folder && folder.getAnimations) folder.getAnimations().forEach(function (a) { a.finish(); });
       for (var s = 0; s < slips.length; s++) slips[s].classList.remove("is-gone");
       arrivedCount = 0;
       landed = {};
@@ -8021,46 +7926,17 @@ const agencyRates = {
 
   var hero = document.querySelector(".hero");
   var ledger = document.getElementById("reconcile");
-  var tab = document.getElementById("ledger-tab");
-  var ledgerMotion = [];
-
-  function changeLedger(open, fromCover) {
-    if (!hero || !ledger || ledger.hidden !== open) return;
-    ledgerMotion.forEach(function (animation) { animation.cancel(); });
-    ledgerMotion = [];
-    var origin = open && fromCover && !reduce.matches && tab ? tab.getBoundingClientRect() : null;
-    ledger.hidden = !open;
-    hero.hidden = open;
-    document.dispatchEvent(new CustomEvent(open ? "ledger:open" : "ledger:close"));
-
-    // The tab is a miniature of the paper folder. Match its actual position,
-    // including at phone widths. Only the real folder moves into place.
-    if (!origin || !origin.width || origin.top >= innerHeight || origin.bottom < 0) return;
-    var folder = ledger.querySelector(".match__stage");
-    if (!folder || !folder.animate) return;
-    var dest = folder.getBoundingClientRect();
-    if (!dest.width || !dest.height) return;
-    var x = origin.x + origin.width / 2 - dest.x - dest.width / 2;
-    var y = origin.y + origin.height / 2 - dest.y - dest.height / 2 - window.scrollY;
-    var scale = Math.min(origin.width / dest.width, 0.5);
-    var timing = { duration: 490, easing: "cubic-bezier(.19,.8,.2,1)" };
-    ledgerMotion.push(folder.animate([
-      { transform: "translate(" + x + "px," + y + "px) rotate(-4deg) scale(" + scale + ")", opacity: .4 },
-      { transform: "none", opacity: 1 }
-    ], timing));
-    var head = ledger.querySelector(".match__head");
-    if (head) ledgerMotion.push(head.animate([{opacity: 0}, {opacity: 1}], {duration: 290}));
-  }
-
   function handleRoute(user, initial) {
     var hash = location.hash;
     var view = viewFor(hash);
     setTitle(hash);
     setNav(hash);
-    var wasLedger = ledger && !ledger.hidden;
     var openLedger = hash === "#reconcile";
-    var returnToTab = wasLedger && (hash === "#home" || hash === "");
-    changeLedger(openLedger, user && current === "home" && !pending);
+    if (ledger && hero && ledger.hidden === openLedger) {
+      ledger.hidden = !openLedger;
+      hero.hidden = openLedger;
+      document.dispatchEvent(new CustomEvent(openLedger ? "ledger:open" : "ledger:close"));
+    }
     setContent(view);
     if (openLedger) {
       snap("home");
@@ -8099,8 +7975,7 @@ const agencyRates = {
 
     if (toTop) {
       window.scrollTo(0, 0);
-      if (returnToTab) focusElement(tab);
-      else if (focusNow) focusElement(focusNow);
+      if (focusNow) focusElement(focusNow);
       return;
     }
     if (section) {
