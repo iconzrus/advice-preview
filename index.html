@@ -8,15 +8,15 @@
   <meta name="description" content="Бухгалтерия для ИП и компаний, договоры и автоматизация документов. Москва и Московская область.">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Ай Эдвайс · Бухгалтерия и IT для бизнеса">
-  <meta property="og:description" content="Рассчитайте стоимость ведения учёта, найдите недоплату и соберите три документа на учебном примере.">
+  <meta property="og:description" content="Рассчитайте стоимость ведения учёта и сохраните сроки из календаря бухгалтера на 2027 год.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ай Эдвайс">
   <meta property="og:url" content="https://iconzrus.github.io/advice-preview/">
-  <meta property="og:image" content="https://iconzrus.github.io/advice-preview/advice-v3.jpg">
+  <meta property="og:image" content="https://iconzrus.github.io/advice-preview/advice-v4.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ай Эдвайс. Бухгалтерия и IT для бизнеса в Москве и области. Москва на страницах бухгалтерской книги.">
+  <meta property="og:image:alt" content="Ай Эдвайс. Бухгалтерия и IT для бизнеса. Календарь бухгалтера 2027. Москва на страницах бухгалтерской книги.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="ru_RU">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M2 42h9L22 2h-9z' fill='%23009D8A'/%3E%3Cpath d='M14 6l9-4 15 40h-10z' fill='%23008577'/%3E%3Cpath d='M8 33l23-7 2 7-23 7z' fill='%2300A893'/%3E%3Cpath d='M17.5 11l7-2.5-1 12-5 1.2z' fill='%23F7AC3A'/%3E%3C/svg%3E">
@@ -639,7 +639,7 @@ img, svg { display: block; }
 
 /* ---------- Route anchors ---------- */
 #services, #demo, #prices, #start, #about, #contacts { scroll-margin-top: 0; }
-#services:focus, #demo:focus, #prices:focus, #start:focus, #reconcile:focus, #about:focus, #contacts:focus { outline: none; }
+#services:focus, #demo:focus, #prices:focus, #start:focus, #calendar:focus, #about:focus, #contacts:focus { outline: none; }
 
 /* ---------- Contact dialog ---------- */
 .contact-dialog {
@@ -2623,21 +2623,19 @@ details:not([open]) > :not(summary) {
 .pack-sheet[aria-hidden='true'] > * { display: none; }
 
 
-/* ---------- Bulletin: accountant desk, tear-off calendar and news ---------- */
+/* ---------- Bulletin: accountant news spread on dark green ---------- */
 .bulletin {
   --b-bg: #063f3a;
   --b-ink: #f6f1e3;
   --b-soft: #cfe7df;
   --b-amber: #ffd08a;
   --b-mint: #9fe3d3;
-  --b-paper: #fbf3e1;
-  --b-paper-deep: #f0e0c0;
-  --b-pen: #16211f;
   --b-rule: rgba(246, 241, 227, 0.16);
+  --b-rule-strong: rgba(246, 241, 227, 0.34);
   position: relative;
   isolation: isolate;
   background-color: var(--b-bg);
-  background-image: radial-gradient(120% 90% at 82% 0%, rgba(0, 157, 138, 0.22), transparent 58%);
+  background-image: radial-gradient(120% 90% at 82% 0%, rgba(0, 157, 138, 0.2), transparent 58%);
   color: var(--b-ink);
   padding: clamp(56px, 6vw, 104px) 0;
   overflow: hidden;
@@ -2645,63 +2643,161 @@ details:not([open]) > :not(summary) {
 
 .bulletin :focus-visible {
   outline: 3px solid #ffd27a;
-  outline-offset: 3px;
-  border-radius: 8px;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .bulletin__grid {
   display: grid;
-  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  grid-template-areas:
+    "title news"
+    "stamp news"
+    "links news";
+  grid-template-rows: auto auto 1fr;
   column-gap: clamp(32px, 5vw, 92px);
-  row-gap: clamp(36px, 4vw, 52px);
-  align-items: center;
-}
-
-.bulletin__cal-col {
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-}
-
-/* ---------- News column ---------- */
-.bulletin__news {
-  min-width: 0;
-}
-
-.bulletin__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: clamp(14px, 1.6vw, 22px);
+  align-items: start;
 }
 
 .bulletin__title {
+  grid-area: title;
   margin: 0;
-  font-size: 48px;
+  min-width: 0;
+  font-size: clamp(34px, 3.6vw, 52px);
   font-weight: 620;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.035em;
   color: #ffffff;
+  text-wrap: balance;
 }
 
 .bulletin__stamp {
-  margin: 0;
+  grid-area: stamp;
+  margin: clamp(12px, 1.4vw, 18px) 0 0;
   font-size: 15px;
   font-weight: 520;
   line-height: 1.3;
   letter-spacing: 0.01em;
   color: var(--b-soft);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+}
+
+/* ---------- Left column: sources and calendar link ---------- */
+.bulletin__links {
+  grid-area: links;
+  margin-top: clamp(24px, 2.8vw, 42px);
+  min-width: 0;
+  max-width: 420px;
+}
+
+.bulletin__source-list {
+  list-style:none;
+  display:grid;
+  gap:18px;
+  margin:0;
+  padding:0;
+}
+
+.bulletin__source {
+  --paper-start:#ffda8d;
+  --paper-end:#ffb13a;
+  --paper-shadow:#cc8122;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:67px;
+  padding:14px 20px;
+  border-radius:9px 18px 9px 9px;
+  color:#0a3a36;
+  background:linear-gradient(108deg,var(--paper-start),var(--paper-end));
+  box-shadow:0 3px 0 var(--paper-shadow),0 7px 16px #0226225e;
+  font-size:clamp(17px,1.35vw,21px);
+  font-weight:640;
+  line-height:1.18;
+  letter-spacing:-.022em;
+  position:relative;
+  text-decoration:none;
+  transition:transform 200ms ease;
+}
+.bulletin__source-list li:last-child .bulletin__source {
+  --paper-start:#a8eed4;
+  --paper-end:#57d4c8;
+  --paper-shadow:#259484;
+}
+.bulletin__source span { flex:1; }
+.bulletin__source::before {
+  content:""; position:absolute;
+  left:0; top:-6px; height:9px; width:30%;
+  background:var(--paper-start); border-radius:8px 9px 1px 0;
+  transform:skewX(34deg); transform-origin:0 100%; margin-left:4px;
+}
+.bulletin__source .bulletin__ico { width:25px; height:25px; }
+.bulletin__source .bulletin__glyph { width:28px; height:28px; flex:none; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .bulletin__source:hover, .bulletin__source:focus-visible { transform:translateY(-3px); }
+}
+
+.bulletin__ico {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform 180ms ease;
+}
+
+.bulletin__source:hover .bulletin__ico,
+.bulletin__source:focus-visible .bulletin__ico,
+.bulletin__cal-link:hover .bulletin__ico,
+.bulletin__cal-link:focus-visible .bulletin__ico {
+  transform: translate(2px, -2px);
+}
+
+.bulletin__cal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(18px, 2vw, 28px);
+  min-height: 32px;
+  color: var(--b-soft);
+  font-size: 15px;
+  font-weight: 520;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-decoration: underline;
+  text-decoration-color: rgba(207, 231, 223, 0.35);
+  text-underline-offset: 5px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.bulletin__cal-link .bulletin__ico {
+  width: 15px;
+  height: 15px;
+}
+
+.bulletin__cal-link:hover,
+.bulletin__cal-link:focus-visible {
+  color: var(--b-amber);
+  text-decoration-color: currentColor;
+}
+
+.bulletin__cal-link:hover .bulletin__ico,
+.bulletin__cal-link:focus-visible .bulletin__ico {
+  transform: translateX(3px);
+}
+
+/* ---------- Right column: news rows ---------- */
+.bulletin__news {
+  grid-area: news;
+  min-width: 0;
+  padding-left: clamp(24px, 3.4vw, 56px);
+  border-left: 1px solid var(--b-rule);
 }
 
 .bulletin-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--b-rule);
+  border-top: 1px solid var(--b-rule-strong);
 }
 
 .bulletin-item {
@@ -2726,8 +2822,9 @@ details:not([open]) > :not(summary) {
     "title arrow";
   column-gap: 20px;
   align-items: center;
-  padding: clamp(14px, 1.5vw, 22px) 0;
+  padding: clamp(15px, 1.6vw, 23px) 0;
   color: var(--b-ink);
+  text-decoration: none;
 }
 
 .bulletin-meta {
@@ -2736,7 +2833,7 @@ details:not([open]) > :not(summary) {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 16px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 520;
   line-height: 1.3;
   letter-spacing: 0.02em;
@@ -2758,8 +2855,8 @@ details:not([open]) > :not(summary) {
 
 .bulletin-meta > span::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 2px;
   background: currentColor;
   flex: none;
@@ -2785,11 +2882,11 @@ details:not([open]) > :not(summary) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid rgba(246, 241, 227, 0.28);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
   color: var(--b-soft);
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
@@ -2806,442 +2903,106 @@ details:not([open]) > :not(summary) {
   transform: translate(2px, -2px);
 }
 
-.bulletin-item > a:focus-visible { outline-offset: 6px; }
+.bulletin-item > a:focus-visible { outline-offset: 5px; }
 
+/* ---------- Empty state: short guide to both sources ---------- */
 .bulletin__empty {
+  max-width: 56ch;
+  padding: clamp(18px, 2vw, 26px) 0 0;
+}
+
+.bulletin__empty-title {
   margin: 0;
-  padding: 18px 0 4px;
-  font-size: 17px;
-  line-height: 1.45;
-  color: var(--b-soft);
-  max-width: 52ch;
-}
-
-.bulletin__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: clamp(22px, 2.2vw, 32px);
-}
-
-.bulletin__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 54px;
-  padding: 0 26px;
-  border-radius: 999px;
-  border: 1.5px solid transparent;
-  font-size: 16.5px;
+  font-size: clamp(18px, 1.4vw, 21px);
   font-weight: 560;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.bulletin__ico {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  transition: transform 180ms ease;
-}
-
-.bulletin__btn:hover .bulletin__ico,
-.bulletin__btn:focus-visible .bulletin__ico { transform: translate(2px, -2px); }
-
-.bulletin__btn--fns {
-  background: #f7ac3a;
-  border-color: #f7ac3a;
-  color: #0a3435;
-}
-
-.bulletin__btn--fns:hover {
-  background: #ffc468;
-  border-color: #ffc468;
-}
-
-.bulletin__btn--cp {
-  background: transparent;
-  border-color: rgba(246, 241, 227, 0.55);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: #ffffff;
+  text-wrap: pretty;
 }
 
-.bulletin__btn--cp:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #ffffff;
+.bulletin__empty-text {
+  margin: 10px 0 0;
+  font-size: 16.5px;
+  font-weight: 440;
+  line-height: 1.5;
+  color: var(--b-soft);
+  text-wrap: pretty;
 }
 
-/* ---------- Tear-off calendar ---------- */
-.cal {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  padding-top: 20px;
-  transform: rotate(-2deg);
-}
-
-.cal__stack {
-  position: absolute;
-  z-index: 1;
-  inset: 34px 2px 4px 2px;
-  border-radius: 8px 8px 14px 14px;
-  background: #d8c5a0;
-  transform: rotate(2.6deg);
-  transform-origin: 50% 100%;
-  box-shadow:
-    0 1px 0 #f4e8cf,
-    0 3px 0 #cdb68d,
-    0 5px 0 #efe1c4,
-    0 7px 0 #c7ae83,
-    0 9px 0 #e9dabc,
-    0 34px 42px -20px rgba(0, 0, 0, 0.72),
-    0 12px 22px -10px rgba(0, 0, 0, 0.5);
-}
-
-.cal__sheet {
-  position: relative;
-  z-index: 2;
-  display: block;
-  padding: 34px 28px 26px;
-  border-radius: 8px 8px 14px 14px;
-  color: var(--b-pen);
-  background-color: var(--b-paper);
-  --ribbon: 59px;
-  background-image:
-    linear-gradient(transparent calc(var(--ribbon) - 1px), #b46519a3 calc(var(--ribbon) - 1px), #b46519a3 var(--ribbon), transparent var(--ribbon)),
-    linear-gradient(174deg, #ffcc67, #ffbf45),
-    repeating-linear-gradient(180deg, transparent 0 43px, rgba(18, 62, 58, 0.055) 43px 44px),
-    linear-gradient(158deg, #fffbf1 0%, #f9efdb 52%, #f1e1c2 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% var(--ribbon), 100% 100%, 100% 100%;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -2px 0 rgba(160, 132, 82, 0.35),
-    inset 0 0 0 1px rgba(160, 132, 82, 0.22),
-    0 1px 0 #e2cfa9,
-    0 18px 30px -16px rgba(0, 0, 0, 0.6);
-  transform-origin: 50% 0;
-  transition: transform 220ms ease, box-shadow 220ms ease;
-}
-
-.cal:hover .cal__sheet {
-  transform: translateY(-4px) rotate(0.9deg);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -2px 0 rgba(160, 132, 82, 0.35),
-    inset 0 0 0 1px rgba(160, 132, 82, 0.22),
-    0 1px 0 #e2cfa9,
-    0 26px 34px -18px rgba(0, 0, 0, 0.68);
-}
-
-.cal__sheet:focus-visible { outline-offset: 5px; }
-
-.cal__punch {
-  position: absolute;
-  top: 13px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #6e5a37 0 38%, #b79a67 60%, #e8d6b2 100%);
-  box-shadow: inset 0 2px 2px rgba(30, 20, 5, 0.55), 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
-.cal__punch--l { left: calc(23% - 6.5px); }
-.cal__punch--r { right: calc(23% - 6.5px); }
-
-.cal__ring {
-  position: absolute;
-  z-index: 3;
-  top: -4px;
-  width: 15px;
-  height: 50px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #6f4a12 0%, #c9963c 20%, #ffe9a8 46%, #e2b459 62%, #9c6c22 84%, #5e3d0d 100%);
-  box-shadow:
-    2px 3px 5px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 246, 214, 0.75),
-    inset 0 -2px 2px rgba(60, 35, 5, 0.5);
-}
-
-.cal__ring::after {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 6px;
-  width: 3px;
-  height: 32px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, rgba(255, 250, 226, 0.85), rgba(255, 250, 226, 0.1));
-}
-
-.cal__ring--l { left: 23%; transform: translateX(-50%); }
-.cal__ring--r { right: 23%; transform: translateX(50%); }
-
-.cal__kicker {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #223e37;
-}
-
-.cal__date {
-  display: block;
-  margin-top: 19px;
-}
-
-.cal__weekday {
-  display: block;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a3b1f;
-}
-
-.cal__day {
-  display: block;
-  margin: 2px 0 0 -4px;
-  font-size: 104px;
-  font-weight: 660;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
-  color: #141d1c;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.cal__month {
-  display: block;
-  margin-top: 4px;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: #1d3a37;
-}
-
-.cal__place {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 560;
-  line-height: 1.2;
-  color: #3d5552;
-}
-
-.cal__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #b3452a;
-  box-shadow: 0 0 0 3px rgba(179, 69, 42, 0.16);
-  flex: none;
-}
-
-.cal__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: #0a3435;
-  color: #fff6e7;
-  font-size: 15.5px;
-  font-weight: 580;
-  line-height: 1;
-  letter-spacing: -0.005em;
-  box-shadow: 0 8px 16px -10px rgba(10, 52, 53, 0.85);
-  transition: background-color 180ms ease;
-}
-
-.cal__cta svg { width: 17px; height: 17px; flex: none; }
-.cal:hover .cal__cta { background: #11504e; }
-.cal__cta svg { transition: transform 180ms ease; }
-.cal:hover .cal__cta svg { transform: translate(2px, -2px); }
+.bulletin.is-ready[data-state="fresh"] .bulletin__empty { display: none; }
 
 /* ---------- Tablet ---------- */
-.cal__month-grid { display: none; }
-@media (min-width: 1120px) {
-  .cal__date { margin-top: 22px; }
-  .cal__month { margin-top: 12px; font-size: clamp(14px, 1.25vw, 20px); text-transform: capitalize; }
-  .cal__place { margin-top: 20px; }
-  .cal__month-grid:not(:empty) {
-    position: absolute;
-    right: 5%;
-    top: 72px;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    width: 43%;
-    line-height: 1;
-    font-size: clamp(11px, .93vw, 14px);
-    font-weight: 540;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    color: #27443b;
-  }
-  .cal__month-grid > * { display: grid; place-items: center; aspect-ratio: 1; }
-  .cal__month-grid b { font-size: .82em; color: #4c625d; font-weight: 640; }
-  .cal__month-grid .cal__today {
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 2px #af5218;
-    color: #793306;
-    font-weight: 720;
-  }
-  .cal__day { font-size: clamp(82px, 7.35vw, 105px); }
-  .cal__cta { margin-top: 23px; }
-}
 @media (max-width: 1023px) {
-  .bulletin__grid { column-gap: clamp(28px, 4vw, 48px); }
-  .bulletin__title { font-size: 38px; }
-  .cal__day { font-size: 88px; }
-  .cal__sheet { padding: 32px 24px 22px; --ribbon: 56px; }
-  .cal__month { font-size: 20px; }
+  .bulletin__title { font-size: clamp(32px, 5vw, 42px); }
+  .bulletin__source { font-size: 15.5px; }
 }
 
-/* ---------- Stacked: news first, compact horizontal calendar below ---------- */
+/* ---------- Stacked: heading, materials, sources ---------- */
 @media (max-width: 960px) {
   .bulletin__grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(34px, 6vw, 52px);
-  }
-
-  .bulletin__news { order: 1; }
-  .bulletin__cal-col { order: 2; }
-
-  .cal {
-    max-width: 540px;
-    padding-top: 14px;
-    transform: rotate(-1.2deg);
-  }
-
-  .cal__stack { inset: 24px 2px 4px 2px; }
-
-  .cal__sheet {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "kicker kicker"
-      "date cta";
-    align-items: center;
-    column-gap: 20px;
-    row-gap: 19px;
-    --ribbon: 48px;
-    padding: 26px 24px 20px;
+      "title"
+      "stamp"
+      "news"
+      "links";
+    grid-template-rows: auto;
+    row-gap: 0;
   }
 
-  .cal__kicker { grid-area: kicker; }
-
-  .cal__date[hidden] ~ .cal__cta {
-    grid-column: 1 / -1;
-    justify-self: start;
+  .bulletin__news {
+    margin-top: clamp(20px, 4vw, 30px);
+    padding-top: 0;
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .cal__date {
-    grid-area: date;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "day weekday"
-      "day month"
-      "day place";
-    align-items: center;
-    column-gap: 16px;
-    margin-top: 0;
-  }
-
-  .cal__day {
-    grid-area: day;
-    margin: 0;
-    font-size: 68px;
-    line-height: 0.9;
-  }
-
-  .cal__weekday { grid-area: weekday; align-self: end; }
-  .cal__month { grid-area: month; margin-top: 2px; font-size: 20px; }
-  .cal__place { grid-area: place; align-self: start; margin-top: 4px; }
-
-  .cal__cta {
-    grid-area: cta;
-    justify-self: end;
-    margin-top: 0;
-    min-height: 44px;
-    padding: 0 18px;
-    font-size: 15px;
-  }
-
-  .cal__punch { top: 11px; }
-  .cal__ring { top: -8px; height: 44px; width: 14px; }
+  .bulletin__links { margin-top: clamp(22px, 4vw, 32px); max-width: 520px; }
 }
 
 /* ---------- Phone ---------- */
 @media (max-width: 620px) {
-  .bulletin { padding: 36px 0; }
+  .bulletin { padding: 38px 0; }
   .bulletin__title { font-size: 32px; }
-  .bulletin__grid { row-gap: 26px; }
+  .bulletin__stamp { font-size: 14px; margin-top: 10px; }
+  .bulletin__source { min-height: 56px; font-size: 16px; padding: 12px 14px; gap:10px; }
+  .bulletin__source .bulletin__glyph { width:22px; height:22px; }
+  .bulletin__source .bulletin__ico { width:21px; height:21px; }
+  .bulletin__cal-link { font-size: 14.5px; }
   .bulletin-title { font-size: 17px; margin-top: 5px; }
   .bulletin-meta { font-size: 13px; gap: 4px 12px; }
-  .bulletin__stamp { font-size: 14px; }
-
-  .cal__sheet {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "kicker"
-      "date"
-      "cta";
-    padding: 24px 20px 18px;
-  }
-
-  .cal__cta { justify-self: start; }
-
-  .bulletin__links { display: grid; grid-template-columns: .72fr 1.28fr; gap: 10px; margin-top: 17px; }
-  .bulletin__prefix { display: none; }
-  .bulletin__btn { min-height: 46px; padding: 0 8px; font-size: 15px; gap: 7px; justify-content: center; }
-
-  .bulletin-arrow { width: 34px; height: 34px; font-size: 16px; }
-  .bulletin-item > a { column-gap: 10px; padding: 11px 0; }
+  .bulletin-item > a { column-gap: 12px; padding: 12px 0; }
+  .bulletin-arrow { width: 32px; height: 32px; font-size: 16px; }
+  .bulletin__empty { padding-top: 14px; }
+  .bulletin__empty-text { font-size: 16px; }
 }
 
 @media (max-width: 380px) {
-  .bulletin__grid { row-gap: 25px; }
-  .cal__day { font-size: 56px; }
-  .cal__weekday { font-size: 12.5px; }
-  .cal__month { font-size: 18px; }
-  .cal__place { font-size: 13px; }
-  .bulletin__btn { width: 100%; font-size: 14px; }
-  .bulletin-meta { font-size: 13px; gap: 4px 12px; }
-  .bulletin-title { font-size: 17px; }
+  .bulletin__title { font-size: 29px; }
+  .bulletin__source { font-size: 14.5px; }
+  .bulletin-title { font-size: 16.5px; }
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .cal__sheet,
-  .bulletin__btn,
-  .bulletin-arrow,
-  .bulletin-title,
+  .bulletin__source,
   .bulletin__ico,
-  .cal__cta,
-  .cal__cta svg {
+  .bulletin__cal-link,
+  .bulletin-arrow,
+  .bulletin-title {
     transition: none;
   }
 
-  .cal:hover .cal__sheet,
-  .cal:hover .cal__cta svg,
-  .bulletin__btn:hover .bulletin__ico,
-  .bulletin__btn:focus-visible .bulletin__ico,
+  .bulletin__source:hover .bulletin__ico,
+  .bulletin__source:focus-visible .bulletin__ico,
+  .bulletin__cal-link:hover .bulletin__ico,
+  .bulletin__cal-link:focus-visible .bulletin__ico,
   .bulletin-item > a:hover .bulletin-arrow,
   .bulletin-item > a:focus-visible .bulletin-arrow {
     transform: none;
   }
 }
-
 
 /* ---------- Prices: live calculation ---------- */
 #prices {
@@ -3758,6 +3519,15 @@ legend.quote-label {
   margin-top: 26px;
 }
 
+.quote-calendar {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height:48px; margin-top:6px; color:var(--green-dark); text-align:center;
+  font-size:clamp(15px,1.21vw,18px); line-height:1.25; font-weight:560;
+}
+.quote-calendar svg { flex:none; }
+.quote-calendar span { text-decoration:underline; text-decoration-color:#95bfb7; text-underline-offset:4px; }
+.quote-calendar:hover span { text-decoration-color:currentColor; }
+
 /* ---------- Once and IT lists ---------- */
 .quote-lead {
   margin: 0 0 18px;
@@ -4245,850 +4015,447 @@ legend.quote-label {
   .start__cta:active { transform: none; }
 }
 
-/* ---------- Reconcile: paper ledger on a deep green desk ---------- */
-.match {
-  --match-bg: #073f3a;
-  --match-gold: #ffb63e;
-  --match-gold-hi: #ffc65f;
-  --match-ink: #0A3435;
-  --match-paper: #FFFDF7;
-  --match-green: #0B8A70;
-  --match-green-ink: #07735F;
-  --match-honey: #FFE9C2;
-  --match-honey-ink: #8A4B0A;
-  --match-muted: #587673;
-  --match-stamp: #1E7A58;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(560px, 46vw, 790px);
-  scroll-margin-top: 120px;
-  padding: 24px 0 28px;
-  color: #FFFFFF;
-  background:
-    radial-gradient(86% 76% at 80% 8%, rgba(27, 122, 106, 0.4), transparent 62%),
-    radial-gradient(72% 70% at 4% 92%, rgba(2, 24, 22, 0.55), transparent 64%),
-    linear-gradient(158deg, #0B4A43 0%, #073F3A 48%, #052C29 100%);
-}
-
-.match .container {
-  max-width: 1260px;
-  padding-inline: clamp(16px, 3vw, 32px);
-}
-
-.match__inner {
-  width: 100%;
-}
-
-.match__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin: 0 0 6px -10px;
-  padding: 0 14px 0 8px;
-  border-radius: 999px;
-  font-size: 15.5px;
-  font-weight: 540;
-  line-height: 1.2;
-  color: rgba(255, 255, 255, 0.86);
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.match__back svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  transition: transform 180ms ease;
-}
-
-.match__back:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.match__back:hover svg { transform: translateX(-3px); }
-.match__back:focus-visible { outline: 3px solid #FFE0A8; outline-offset: 2px; }
-
-.match__grid {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  grid-template-areas:
-    "head stage"
-    "action stage";
-  column-gap: clamp(28px, 4vw, 64px);
-  row-gap: 22px;
-  align-items: start;
-}
-
-.match__head { grid-area: head; min-width: 0; align-self: end; }
-.match__action { grid-area: action; min-width: 0; }
-.match__stage { grid-area: stage; align-self: center; min-width: 0; }
-
-.match__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 12px;
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.match__dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--match-gold);
-  box-shadow: 0 0 0 4px rgba(255, 182, 62, 0.16);
-}
-
-.match__title {
-  margin: 0 0 14px;
-  font-size: clamp(40px, 4.2vw, 62px);
-  font-weight: 620;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  color: #FFFFFF;
-  text-wrap: balance;
-}
-
-.match__title:focus { outline: none; }
-
-.match__lead {
-  margin: 0;
-  max-width: 24em;
-  font-size: clamp(16.5px, 1.3vw, 18.5px);
-  line-height: 1.46;
-  color: rgba(255, 255, 255, 0.84);
-}
-
-/* ---------- Actions ---------- */
-.match__action {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.match__run {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 58px;
-  max-width: 100%;
-  padding: 0 30px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--match-gold);
-  color: var(--match-ink);
-  font: inherit;
-  font-size: 17.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  text-align: center;
-  cursor: pointer;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
-  transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
-}
-
-.match__run:hover { background: var(--match-gold-hi); }
-.match__run:active { transform: translateY(1px); }
-.match__run:focus-visible { outline: 3px solid #FFE0A8; outline-offset: 3px; }
-.match__run[aria-disabled="true"] { cursor: progress; background: #F6C66B; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18); }
-
-.match__copy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  max-width: 100%;
-  padding: 0 22px;
-  border: 1.5px solid rgba(255, 208, 138, 0.62);
-  border-radius: 999px;
-  background: rgba(255, 208, 138, 0.08);
-  color: #FFE3B0;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 540;
-  line-height: 1.2;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.match__copy:hover { background: rgba(255, 208, 138, 0.18); border-color: #FFE3B0; color: #FFFFFF; }
-.match__copy:focus-visible { outline: 3px solid #FFE0A8; outline-offset: 3px; }
-
-.match__contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #FFD08A;
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  text-decoration-color: rgba(255, 208, 138, 0.55);
-  cursor: pointer;
-  transition: color 160ms ease, text-decoration-color 160ms ease;
-}
-
-.match__contact svg { width: 18px; height: 18px; flex: none; transition: transform 180ms ease; }
-.match__contact:hover { color: #FFE3B0; text-decoration-color: #FFE3B0; }
-.match__contact:hover svg { transform: translateX(3px); }
-.match__contact:focus-visible { outline: 3px solid #FFE0A8; outline-offset: 3px; }
-
-.match__manual {
-  width: 100%;
-  max-width: 340px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 12px;
-  background: rgba(3, 30, 27, 0.55);
-}
-
-.match__manual-hint {
-  margin: 0 0 8px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.match__manual-text {
-  display: block;
-  width: 100%;
-  min-height: 96px;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 8px;
-  background: #FFFDF7;
-  color: var(--match-ink);
-  font: inherit;
-  font-size: 13.5px;
-  line-height: 1.4;
-  resize: vertical;
-}
-
-.match__manual-text:focus-visible { outline: 3px solid #FFE0A8; outline-offset: 2px; }
-
-/* ---------- Paper sheet on an amber folder ---------- */
-.match__stage {
-  position: relative;
-  padding: 18px 18px 22px 18px;
-}
-
-.match__folder {
-  position: absolute;
-  z-index: 0;
-  top: 34px;
-  left: 34px;
-  right: 4px;
-  bottom: 8px;
-  border-radius: 12px;
-  background: linear-gradient(156deg, #F9D583 0%, #F2BF55 52%, #E6AB3E 100%);
-  box-shadow: 0 26px 44px rgba(2, 24, 22, 0.42), 0 6px 12px rgba(2, 24, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  transform: rotate(-1.6deg);
-  transform-origin: 55% 65%;
-}
-
-.match__tab {
-  position: absolute;
-  top: -22px;
-  right: 14px;
-  width: 76px;
-  height: 28px;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(180deg, #F8D27E, #EFBB52);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 -3px 6px rgba(2, 24, 22, 0.12);
-}
-
-.match__tab::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  background: #0B423C;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(120, 76, 8, 0.28);
-}
-
-.match__sheet {
-  position: relative;
-  z-index: 1;
-  padding: 24px 30px 22px 54px;
-  border-radius: 6px 10px 10px 6px;
-  background-color: var(--match-paper);
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 246, 228, 0.28)),
-    repeating-linear-gradient(0deg, transparent 0 29px, rgba(10, 52, 53, 0.028) 29px 30px);
-  color: var(--match-ink);
-  box-shadow: 0 30px 52px rgba(1, 22, 20, 0.44), 0 5px 12px rgba(1, 22, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset -1px 0 0 rgba(10, 52, 53, 0.06);
-}
-
-.match__sheet::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 42px;
-  width: 1px;
-  background: rgba(0, 157, 138, 0.24);
-  pointer-events: none;
-}
-
-.match__punch {
-  position: absolute;
-  left: 14px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #F3C669, #DDA53C);
-  box-shadow: inset 0 1px 2px rgba(90, 55, 5, 0.55), 0 0 0 1px rgba(10, 52, 53, 0.12);
-  pointer-events: none;
-}
-
-.match__punch--a { top: 19%; transform: translateY(-50%); }
-.match__punch--b { top: 50%; transform: translateY(-50%); }
-.match__punch--c { top: 81%; transform: translateY(-50%); }
-
-.match__sheet-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 12px;
-  min-height: 34px;
-}
-
-.match__sheet-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 630;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--match-ink);
-}
-
-/* Textured green stamp */
-.match__stamp {
-  position: relative;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px 5px;
-  border: 3px solid var(--match-stamp);
-  border-radius: 7px;
-  box-shadow: inset 0 0 0 1.5px var(--match-paper), inset 0 0 0 3px var(--match-stamp);
-  color: var(--match-stamp);
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transform: rotate(-7deg) scale(1.2);
-  opacity: 0;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.2, 0.85, 0.3, 1.2);
-}
-
-.match__stamp span {
-  display: block;
-  transform: translateY(-1px);
-}
-
-.match__stamp::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  background-image:
-    radial-gradient(circle, rgba(255, 253, 247, 0.9) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 253, 247, 0.8) 0 0.9px, transparent 1.4px);
-  background-size: 7px 7px, 11px 11px;
-  background-position: 0 0, 3px 5px;
-  pointer-events: none;
-}
-
-.match.is-done .match__stamp {
-  opacity: 0.86;
-  transform: rotate(-7deg) scale(1);
-}
-
-/* ---------- Receipt slips ---------- */
-.match__slips-wrap { margin: 0 0 10px; }
-.match__tray { position: relative; }
-.match__sum {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1px 6px;
-  text-align: center;
-  font-size: clamp(15px, 1.6vw, 22px);
-  font-weight: 630;
-  color: var(--match-honey-ink);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.02em;
-  border-radius: 8px;
-}
-.match.is-done .match__sum { color: #08644e; background: #d9f1e6; }
-.match.is-checked .match__lead { color: #fff2db; }
-.match.is-checked .match__title { color: #ffd584; }
-.match__head, .match__action { position: relative; z-index: 2; }
-.match__grid .match__sheet { box-shadow: 0 9px 18px #011f1d40, 0 2px 8px #011f1d24; }
-.match__grid .match__folder { box-shadow: 0 9px 18px #011f1d52, 0 2px 4px #011f1d36; }
-
-.match__slips-title {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 620;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--match-muted);
-}
-
-.match__slips {
-  list-style: none;
-  margin: 0;
-  padding: 8px 10px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #FBF2DF, #F6EAD2);
-  box-shadow: inset 0 1px 2px rgba(10, 52, 53, 0.12), inset 0 0 0 1px rgba(10, 52, 53, 0.06);
-}
-
-.slip {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-  padding: 6px 8px 6px 10px;
-  border-radius: 4px;
-  background: #FFFEFA;
-  box-shadow: 0 2px 4px rgba(42, 30, 8, 0.16), 0 0 0 1px rgba(10, 52, 53, 0.08);
-  transform: rotate(var(--rot, 0deg));
-  transition: opacity 180ms ease;
-}
-
-.slip::before {
-  content: "";
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: 1px;
-  background: repeating-linear-gradient(180deg, rgba(10, 52, 53, 0.32) 0 3px, transparent 3px 6px);
-  pointer-events: none;
-}
-
-.slip.is-gone { opacity: 0; }
-
-.slip__id {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--match-muted);
-  white-space: nowrap;
-}
-
-.slip__sum {
-  font-size: 14px;
-  font-weight: 680;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-  color: var(--match-ink);
-  white-space: nowrap;
-}
-
-/* ---------- Ledger table ---------- */
-.match__table-wrap { position: relative; }
-
-.match__table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-  font-variant-numeric: tabular-nums;
-}
-
-.match__table th,
-.match__table td {
-  padding: 7px 0;
-  text-align: left;
-  vertical-align: middle;
-  transition: background-color 240ms ease;
-}
-
-.match__table thead th {
-  padding: 0 0 7px;
-  border-bottom: 1.5px solid rgba(10, 52, 53, 0.32);
-  font-size: 12.5px;
-  font-weight: 580;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: var(--match-muted);
-  white-space: nowrap;
-}
-
-.match__th-ico,
-.match__ico {
-  width: 24px;
-  padding-right: 2px !important;
-}
-
-.match__num {
-  padding-left: 8px !important;
-  text-align: right !important;
-  white-space: nowrap;
-}
-
-.match__table thead th.match__num,
-.match__table tbody .match__row td.match__num,
-.match__table tfoot td.match__num {
-  border-left: 1px solid rgba(10, 52, 53, 0.08);
-  padding-left: 10px !important;
-}
-
-.match__table tbody .match__row + .match__row th,
-.match__table tbody .match__row + .match__row td {
-  border-top: 1px solid rgba(10, 52, 53, 0.12);
-}
-
-.match__id {
-  font-size: 15px;
-  font-weight: 580;
-  color: var(--match-ink);
-  white-space: nowrap;
-}
-
-.match__table tbody td[data-due] {
+/* ---------- Start: preparation checklist ---------- */
+.start__prep {
+  margin: clamp(14px, 1.4vw, 18px) 0 2px;
   font-size: 15px;
   font-weight: 640;
-  color: var(--match-ink);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--green-dark);
 }
 
-.match__paid {
-  vertical-align: middle !important;
-}
-
-.match__paid-sum {
-  display: block;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 20px;
-  color: var(--match-ink);
-}
-
-.match__paid-note {
-  display: block;
-  min-height: 14px;
-  font-size: 11px;
-  font-weight: 620;
-  line-height: 14px;
-  letter-spacing: 0.005em;
-  color: var(--match-honey-ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.match__row--ok .match__paid-sum { color: var(--match-green-ink); }
-.match__row--short .match__paid-sum { color: var(--match-honey-ink); }
-.match__row--short > * { background-color: var(--match-honey); }
-
-.match__paid-sum.is-hit { animation: match-hit 300ms cubic-bezier(0.2, 0.8, 0.25, 1.1) both; }
-
-@keyframes match-hit {
-  0% { transform: translateY(4px) scale(0.9); opacity: 0.3; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-.match__mark {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-}
-
-.match__mark > * { grid-area: 1 / 1; }
-
-.match__check {
-  width: 18px;
-  height: 18px;
-  color: var(--match-green);
-  opacity: 0;
-  transform: scale(0.45) rotate(-10deg);
-  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.25, 1.25), opacity 180ms ease;
-}
-
-.match__row--ok .match__check { opacity: 1; transform: scale(1) rotate(0deg); }
-
-.match__bang {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #D97F16;
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.match__row--short .match__bang {
-  display: flex;
-  animation: match-pop 280ms cubic-bezier(0.2, 0.8, 0.25, 1.25) both;
-}
-
-@keyframes match-pop {
-  from { opacity: 0; transform: scale(0.45); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.match__total-row .match__total-label,
-.match__total-row .match__total {
-  padding-top: 9px;
-  border-top: 2px solid var(--match-ink);
-}
-
-.match__total-label {
-  font-size: 15px;
-  font-weight: 650;
-  color: var(--match-ink);
-}
-
-.match__total-row .match__total {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--match-ink);
-}
-
-.match.is-checked .match__total--paid { color: var(--match-honey-ink); }
-.match.is-done .match__total--paid { color: var(--match-green-ink); }
-
-.match__total--paid.is-settled { animation: match-settle 420ms cubic-bezier(0.2, 0.8, 0.25, 1.1) both; }
-
-@keyframes match-settle {
-  0% { transform: translateY(4px) scale(0.95); opacity: 0.4; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
-/* ---------- Status line ---------- */
-.match__status {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 58px;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(10, 52, 53, 0.18);
-}
-
-.match__status-text { min-width: 0; }
-
-.match__status-main {
+.start__check {
+  list-style: none;
   margin: 0;
-  font-size: 15px;
-  font-weight: 620;
-  line-height: 1.32;
-  color: var(--match-ink);
-}
-
-.match__status-note {
-  margin: 2px 0 0;
-  min-height: 18px;
-  font-size: 13.5px;
-  line-height: 1.32;
-  color: var(--match-muted);
-}
-
-.match.is-checked .match__status-main { color: var(--match-honey-ink); }
-.match.is-done .match__status-main { color: var(--match-green-ink); }
-
-/* ---------- Flight layer for slips ---------- */
-.match__flight {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.match__flight .slip {
-  position: fixed;
-  margin: 0;
-  z-index: 1;
-  transform-origin: center center;
-  will-change: transform, opacity;
-  box-shadow: 0 14px 24px rgba(2, 24, 22, 0.34), 0 0 0 1px rgba(10, 52, 53, 0.1);
-}
-
-.match__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
   padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
+  border-bottom: 1px solid rgba(10, 52, 53, 0.1);
+}
+
+.start__check li + li {
+  border-top: 1px solid rgba(10, 52, 53, 0.1);
+}
+
+.start__opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 0;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.4;
+  color: var(--second);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.start__opt:hover {
+  color: var(--deep);
+}
+
+.start__box {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  margin: 1px 0 0;
+  appearance:none;
+  border:1.5px solid #70968c;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  background:#fffef9;
+}
+.start__box:checked { border-color:var(--green); background:var(--green); }
+.start__box:checked::after { content:""; display:block; width:6px; height:11px; border:solid white; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(42deg); }
+@media(forced-colors:active) { .start__box { appearance:auto; } .start__box:checked::after { content:none; } }
+@media(prefers-reduced-motion:no-preference) {
+  .start__box:checked::after { animation:tick-start .19s ease-out; }
+  @keyframes tick-start { from { transform:translateY(0) rotate(42deg) scale(.35); } }
+}
+
+.start__opt:has(.start__box:checked) {
+  color: var(--deep);
+}
+
+.start__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-height: 42px;
+  margin-top: 8px;
+}
+
+.start__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 7px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.2;
+  color: var(--second);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  transform-origin: left center;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.start__status.is-done {
+  color: #8A4B0A;
+  border-color: rgba(138, 75, 10, 0.6);
+  background: rgba(255, 244, 231, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(138, 75, 10, 0.14);
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  transform: rotate(-1.6deg);
+}
+
+.start__dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 0 0 0 auto;
+  padding: 0 2px;
   border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 980px) {
-  .match {
-    display: block;
-    min-height: 0;
-    padding: 16px 0 22px;
-  }
-
-  .match__grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "head"
-      "stage"
-      "action";
-    row-gap: 12px;
-  }
-
-  .match__head { max-width: 39em; }
-  .match__grid { grid-template-rows: auto auto auto; }
-  .match__stage { align-self: stretch; }
-  .match__title { font-size: clamp(30px, 5.6vw, 42px); }
-  .match__lead { max-width: 40em; min-height: 2lh; }
+.start__dl svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 160ms ease;
 }
 
-@media (max-width: 620px) {
-  .match { padding: 12px 0 16px; }
-  .match .container { padding-inline: 14px; }
-
-  .match__back { margin: 0 0 2px -8px; font-size: 15px; }
-  .match__grid { row-gap: 12px; }
-  .match__eyebrow { margin-bottom: 8px; font-size: 13px; }
-  .match__title { margin-bottom: 8px; font-size: clamp(27px, 8.4vw, 34px); }
-  .match__lead { font-size: 15px; line-height: 1.38; }
-
-  .match__stage { padding: 10px 8px 12px; }
-  .match__folder { top: 20px; left: 20px; right: 0; bottom: 4px; }
-  .match__tab { top: -16px; right: 8px; width: 58px; height: 21px; }
-
-  .match__sheet { padding: 12px 10px 12px 28px; }
-  .match__sheet::before { left: 21px; }
-  .match__punch { left: 7px; width: 9px; height: 9px; }
-
-  .match__sheet-head { min-height: 28px; margin-bottom: 8px; }
-  .match__sheet-title { font-size: 18px; }
-  .match__stamp {
-    padding: 3px 8px 4px;
-    border-width: 2.5px;
-    font-size: 16px;
-    box-shadow: inset 0 0 0 1.2px var(--match-paper), inset 0 0 0 2.4px var(--match-stamp);
-  }
-
-  .match__slips-wrap { margin-bottom: 6px; }
-  .match__slips-title { margin-bottom: 4px; font-size: 10.5px; }
-  .match__slips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 5px 6px; }
-  .slip {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 5px 7px 5px 9px;
-  }
-  .slip__id { font-size: 11px; }
-  .slip__sum { font-size: 12px; }
-
-  .match__table thead th { padding-bottom: 5px; font-size: 11.5px; }
-  .match__table th,
-  .match__table td { padding: 5px 0; }
-  .match__th-ico,
-  .match__ico { width: 18px; }
-  .match__num { padding-left: 6px !important; }
-  .match__table thead th.match__num,
-  .match__table tbody .match__row td.match__num,
-  .match__table tfoot td.match__num { padding-left: 6px !important; }
-  .match__id,
-  .match__table tbody td[data-due],
-  .match__paid-sum { font-size: 13px; }
-  .match__paid-sum { line-height: 17px; }
-  .match__paid-note { min-height: 12px; font-size: 10px; line-height: 12px; }
-  .match__mark,
-  .match__check,
-  .match__bang { width: 16px; height: 16px; }
-  .match__bang { font-size: 11px; }
-  .match__total-row .match__total-label,
-  .match__total-row .match__total { padding-top: 6px; }
-  .match__total-label { font-size: 13px; }
-  .match__total-row .match__total { font-size: 13.5px; }
-
-  .match__status { min-height: 56px; margin-top: 6px; padding-top: 6px; }
-  .match__status-main { font-size: 13.5px; line-height: 1.3; }
-  .match__status-note { min-height: 16px; font-size: 12px; }
-
-  .match__action { align-items: stretch; gap: 8px; }
-  .match__head .match__title { font-size: clamp(24px, 7.4vw, 32px); }
-  .match__sum { font-size: clamp(13px, 3.7vw, 18px); }
-  .match__head .match__lead { text-wrap: pretty; }
-  .match__run { width: 100%; min-height: 50px; padding: 0 16px; font-size: 16px; }
-  .match__copy { width: 100%; min-height: 44px; padding: 0 14px; font-size: 14.5px; }
-  .match__contact { min-height: 44px; font-size: 15px; }
-  .match__manual { max-width: none; }
+.start__dl span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-@media (max-width: 470px) {
-  .match__head .match__lead { min-height: 3lh; }
+.start__dl:hover,
+.start__dl:focus-visible {
+  color: var(--green-dark);
 }
-@media (max-width: 620px) and (max-height: 795px) {
-  #reconcile { scroll-margin-top: 0; }
+
+.start__dl:hover svg {
+  transform: translateY(2px);
 }
-@media (max-width: 360px) {
-  .match .container { padding-inline: 10px; }
-  .match__sheet { padding: 11px 8px 11px 24px; }
-  .match__sheet::before { left: 18px; }
-  .match__sheet-title { font-size: 16px; }
-  .match__stamp { padding: 2px 6px 3px; font-size: 13.5px; }
-  .slip__id { font-size: 10.5px; }
-  .slip__sum { font-size: 11.5px; }
-  .match__table thead th { font-size: 10.5px; }
-  .match__id,
-  .match__table tbody td[data-due],
-  .match__paid-sum { font-size: 12px; }
+
+.start__dl:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 420px) {
+  .start__opt { gap: 10px; }
+  .start__foot { gap: 4px 8px; }
+  .start__status { padding: 3px 6px; font-size: 13.5px; }
+  .start__dl { gap: 5px; font-size: 13.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .match *,
-  .match *::before,
-  .match *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+  .start__opt,
+  .start__status,
+  .start__dl,
+  .start__dl svg { transition: none; }
+  .start__dl:hover svg { transform: none; }
+  .start__dl:active { transform: none; }
+}
+
+/* The date slip opens into a bound month. No artwork overlaps the cover. */
+.agenda {
+  --sea: #063f3a;
+  --soft: #b8dfd4;
+  --sun: #ffb73e;
+  --sunlight:#ffd996;
+  --paper: #fffaec;
+  --rule: #d7f8eb38;
+  background: radial-gradient(ellipse 65% 115% at 10% 100%, #0a5449, transparent 83%),var(--sea);
+  color: #fff;
+  position: relative;
+}
+.agenda button { border: 0; background: none; padding: 0; cursor: pointer; }
+.agenda button:disabled { opacity: 0.38; cursor: default; }
+.agenda :focus-visible { outline: 3px solid #ffe2a9; outline-offset: 4px; }
+.agenda svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.agenda__visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.agenda__compact { display: flex; align-items:center; min-height: 172px; gap: clamp(20px, 3vw, 56px); padding-block: 25px; }
+.agenda__intro { display: flex; align-items: center; flex:1; gap: clamp(28px, 3.3vw, 62px); min-width: 0; }
+.agenda__copy { display: flex; align-items: flex-start; flex-direction: column; gap: 5px; line-height: 1.26; }
+.agenda__kicker { display:flex; gap: .5em; align-items: baseline; font-size: 16px; color: var(--soft); font-weight: 500; }
+.agenda__edition::before {content: '·'; margin-right:.5em; }
+.agenda__copy strong { font-size: clamp(24px, 2vw, 35px); letter-spacing: -.035em; font-weight: 605; text-wrap: balance; line-height: 1.13; }
+.agenda__subtitle { font-size: clamp(15px,1.16vw,18px); max-width: 70ch; line-height: 1.32; color: #def3ec; text-wrap: pretty; }
+.agenda__pager { display: flex; gap: 10px; flex: none; }
+.agenda .agenda__round { display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:50%; border:1px solid #d9f3e772; }
+.agenda .agenda__cta {
+  display:inline-flex; justify-content:center; align-items:center; gap:22px; min-height:56px; padding:12px 25px;
+  border-radius:60px; font-size:17px; font-weight:610; letter-spacing:-.015em; line-height:1.2;
+  color:#063d35; background:var(--sun); flex:none; white-space:nowrap;
+}
+.agenda .agenda__text { display: inline-flex; align-items:center; min-height:42px; gap:8px; color:#ebfaf4; font-size:16px; font-weight:520; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#80beb1; }
+.tearoff {
+  --size: clamp(106px, 7.65vw, 135px);
+  width: var(--size); flex:none; text-align: center; position:relative;
+  border-radius: 8% / 8%; transform: rotate(-4deg); color:#0a3b35;
+  background:#fee6b6;
+  box-shadow: 0 1px #ae9873, 0 3px #ffecc2, 0 4px #99876b, 0 6px #ffe6b0,
+    0 7px #e1c49d, 1px 11px 19px #001e1999, 0 15px 38px #002a2054;
+}
+.tearoff__leaf {
+  display: flex; flex-direction: column; align-items: center; height: var(--size); border-radius:inherit; overflow:hidden;
+  line-height:1; background:linear-gradient(152deg,#fffaee 50%,#f9ebd3 100%); transform-origin:50% 5%;
+}
+.tearoff__leaf > span { background:linear-gradient(100deg,#ffbf4c,#ffae27); padding-top:calc(var(--size)*.094); height:27%; width:100%; font-size:calc(var(--size)*.131); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.tearoff__leaf b { flex:auto; display:grid; place-content:center; font-size:calc(var(--size)*.53); line-height:1; font-weight:705; letter-spacing:-.07em; font-variant-numeric:lining-nums; padding-right:.06em; }
+.tearoff__leaf.is-archive b { font-size:calc(var(--size)*.34); }
+.tearoff__leaf small { display:block; font-size:calc(var(--size)*.112); margin-bottom:7%; font-weight:515; }
+.tearoff::before,.tearoff::after,.almanac::before,.almanac::after {
+  content:""; position:absolute; z-index:2; width:5.5%; height:18%; top:-10%; border-radius:8px;
+  background:linear-gradient(90deg,#995911,#eeb14c 16%,#fff3c3 43%,#d59639 76%,#a25d0f);
+  box-shadow:0 1px 0 1px #8b581ca8,1px 2px 2px 1px #683f149c; pointer-events:none;
+}
+.tearoff::before { left:16%; }
+.tearoff::after { right:16%; }
+.desk { padding-block:clamp(32px,4vw,72px) clamp(30px,3vw,48px); }
+.desk__top,.listbook__top,.desk__footer,.almanac__legend { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.desk__top h2 { margin:0; font-size:clamp(34px,3.8vw,64px); font-weight:600; color:white; letter-spacing:-.047em; line-height:1.06; }
+.desk__filters { display:flex; flex-wrap:wrap; gap:9px; margin:26px 0 50px; }
+.desk__filters button { min-height:44px; padding:8px 20px; border-radius:38px; font-size:16px; font-weight:515; border:1px solid #cff4ec70; }
+.desk__filters [aria-pressed="true"] { background:#daf6e9; border-color:#daf6e9; color:#06473f; }
+.desk__body { display:grid; grid-template-columns:minmax(340px, .8fr) 1.25fr; gap:clamp(56px,6vw,112px); }
+.desk__left { padding-inline:6px; padding-top:10px; }
+.almanac {
+  position:relative; background:#efd8ab; color:#103d36; border-radius:22px;
+  max-width:530px; margin-inline:auto;
+  box-shadow:0 1px 0 #98784d,0 3px 0 #fff3d5,0 5px 0 #cfb48a,0 8px 0 #f8e3bf,0 10px 0 #b19268,0 20px 40px #00201e85;
+  transform:rotate(-1deg); isolation:isolate;
+}
+.almanac::before,.almanac::after { width:12px; height:44px; top:-18px; }
+.almanac::before {left:16%}
+.almanac::after {right:16%}
+.almanac__top {
+  display:flex; justify-content:space-between; align-items:center; padding:26px 5% 14px;
+  background:linear-gradient(90deg,#ffc969,#ffb43a); border-radius:21px 21px 0 0; border-bottom:1px solid #c99032;
+}
+.almanac .agenda__round { border-color:#063e3742; width:42px; height:42px; }
+.almanac__choice { position:relative; display:flex; align-items:center; gap:6px; min-height:42px; font-size:clamp(20px,1.91vw,32px); letter-spacing:-.035em; font-weight:640; }
+.almanac__choice svg { width:19px; pointer-events:none; position:absolute; right:1px; }
+.almanac__choice select {
+  appearance:none; margin:0; border:0; background:transparent; padding:4px 23px 4px 2px;
+  font:inherit; letter-spacing:inherit; color:inherit; min-height:42px; text-align:center; cursor:pointer;
+  field-sizing:content; max-width:100%;
+}
+.almanac__choice select option { font-size:17px; background:#fff9ed; }
+.almanac__choice { min-width:0; }
+.almanac__choice select:focus-visible { outline:none; }
+.almanac__choice:focus-within,.almanac :focus-visible { outline: 3px solid #08756b; outline-offset:2px; }
+.almanac__paper { padding:4% 5% 3%; background:linear-gradient(170deg,#fffcf2 45%,#f8f0dc); border-radius:0 0 21px 21px; transform-origin:50% -5%; }
+.almanac__week,.almanac__days { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; justify-items:center; }
+.almanac__week { color:#587169; font-size:15px; font-weight:525; padding-bottom:12px; border-bottom:1px solid #c6ccbb; }
+.almanac__week span:nth-last-child(-n+2){ color:#ad5c23; }
+.almanac__days { row-gap:clamp(3px,.4vw,8px); padding-block:12px; min-height: 226px; font-size:clamp(17px,1.45vw,24px); font-weight:450; font-variant-numeric:tabular-nums; }
+.almanac__days > * { display:grid; place-items:center; position:relative; aspect-ratio:1; width:min(100%,clamp(42px,3.4vw,53px)); border-radius:50%; color:#546964; }
+.almanac__days button { color:#063e38; font-weight:665; background:#ffcf6f; }
+.almanac__days [aria-pressed="true"] { color:#fff; background:#006d62; }
+.almanac__days [aria-current]::after { content:""; position:absolute; bottom:3px; background:currentColor; width:6px; height:3px; border-radius:3px; }
+.almanac__legend { border-top:1px solid #c6ccbb; min-height:46px; padding-top:6px; font-size:14px; font-weight:500; }
+.almanac__legend span { display:inline-flex; gap:8px; align-items:center; }
+.almanac__legend span::before { content:""; width:13px; height:13px; border-radius:50%; background:#ffca62; }
+.almanac__legend button { min-height:42px; text-decoration:underline; text-underline-offset:4px; color:#006256; font-weight:620; }
+.listbook { min-width:0; }
+.listbook__top { margin-bottom:16px; }
+.listbook__top h3 { margin:0; font-size:clamp(24px,2.2vw,36px); letter-spacing:-.033em; font-weight:570; line-height:1.2; }
+.listbook__top > span { color:var(--soft); font-size:16px; white-space:nowrap; }
+.listbook__items { list-style:none; padding:0; margin:0; }
+.listbook__items li { border-top:1px solid var(--rule); }
+.listbook__items li:last-child { border-bottom:1px solid var(--rule); }
+.listbook__items summary {
+  display:grid; grid-template-columns:112px 1fr 22px; align-items:baseline; gap:12px; cursor:pointer;
+  padding:16px 0; font-size:clamp(16px,1.32vw,21px); line-height:1.3; font-weight:500;
+  letter-spacing:-.015em; list-style:none; text-wrap:pretty;
+}
+.listbook__items summary::-webkit-details-marker { display:none; }
+.listbook__items summary::after { content:"+"; font-size:24px; color:var(--soft); justify-self:center; align-self:center; line-height:1; font-weight:380; }
+.listbook__items [open] summary::after { content:"−"; }
+.listbook__items time { color:var(--sunlight); font-size:clamp(15px,1.17vw,18px); letter-spacing:-.015em; font-weight:535; font-variant-numeric:tabular-nums; }
+.listbook__items details > div { margin:-3px 26px 10px 124px; font-size:16px; line-height:1.38; color:#d6ece6; }
+.listbook__items details a { display:inline-flex; align-items:center; min-height:36px; font-size:14px; color:#ffde9f; font-weight:570; }
+.listbook__export { display:flex; gap:12px 26px; align-items:center; flex-wrap:wrap; margin:24px 0 14px; }
+.listbook .agenda__cta { font-size:16px; min-height:49px; gap:11px; padding:12px 20px; }
+.listbook .agenda__cta svg { width:20px; height:20px; }
+.listbook__hint,.listbook__notice,.desk__footer p { color:var(--soft); max-width:65ch; font-size:15px; line-height:1.45; text-wrap:pretty; }
+.listbook__notice:not(:empty) { margin-top:10px; color:var(--sunlight); }
+.listbook [data-plan-empty] { margin-top:20px; }
+.listbook [data-plan-jump] { margin-top:10px; }
+.desk__footer { margin-top:clamp(50px,5vw,84px); padding-top:24px; border-top:1px solid var(--rule); gap:12px 36px; flex-wrap:wrap; }
+.desk__footer div { display:flex; gap:4px 29px; flex-wrap:wrap; }
+.agenda noscript a { display:inline-block; padding:24px 0; }
+@media (hover:hover) {
+  .agenda .agenda__cta:hover { background:#ffd070; }
+  .agenda .agenda__text:hover,.listbook__items summary:hover,.listbook__items details a:hover { color:var(--sunlight); }
+  .desk__filters button:hover:not([aria-pressed=true]),.agenda__round:enabled:hover { background:#defaea1f; }
+  .almanac .agenda__round:enabled:hover { background:#fffbceaa; }
+  .almanac__days button:hover:not([aria-pressed=true]) { background:#ffb430; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .agenda :is(button,.agenda__cta,summary,.agenda__text) { transition:color .16s,background-color .16s,border-color .16s; }
+  .tearoff { transition:transform .3s cubic-bezier(.25,.7,.27,1); }
+  .agenda__intro:hover .tearoff { transform:rotate(-1deg); }
+  .desk:not([hidden]) .almanac { animation:open-month .37s cubic-bezier(.17,.6,.25,1) both; }
+  @keyframes open-month { from { transform:rotate(-4deg) translateY(-14px); opacity:.45; } }
+}
+@media(max-width:1160px) {
+  .desk__body { grid-template-columns: minmax(323px,.8fr) 1.17fr; gap:36px; }
+  .listbook__items summary { grid-template-columns:96px 1fr 18px; gap:9px; }
+  .listbook__items details > div { margin-left:105px; }
+  .agenda__compact { gap:22px; }
+  .agenda__intro { gap:24px; }
+  .agenda .agenda__cta { gap:12px; padding:12px 19px; font-size:16px; }
+  .desk__footer p { max-width:48ch; }
+}
+@media(max-width:940px) {
+  .agenda__compact { display:grid; grid-template-columns:auto 1fr auto; gap:15px; min-height:153px; }
+  .agenda__intro { display:contents; }
+  .agenda__intro:focus-visible .tearoff { outline:3px solid #ffe2a9; outline-offset:5px; }
+  .tearoff { --size:97px; grid-area:1 / 1 / 3; margin-right:8px; }
+  .agenda__copy { grid-area:1 / 2 / 3; }
+  .agenda__copy strong { font-size:22px; }
+  .agenda__kicker,.agenda__subtitle { font-size:15px; }
+  .agenda__pager { justify-self:center; grid-area:1 / 3; }
+  .agenda .agenda__round { width:42px; height:42px; }
+  .agenda .agenda__cta { min-height:45px; padding:10px 18px; }
+  .agenda__compact > .agenda__cta { grid-area:2 / 3; }
+  .desk__body { grid-template-columns:1fr; gap:46px; }
+  .desk__filters { margin-bottom:35px; }
+  .desk__filters button { padding:7px 14px; font-size:15px; }
+  .desk__left { padding-top:0; }
+  .desk__footer { margin-top:32px; }
+  .desk__footer p { max-width:68ch; }
+}
+@media(max-width:700px) {
+  .agenda__compact { grid-template-columns:1fr auto; gap:12px 16px; padding-block:26px 20px; }
+  .agenda__intro { display:flex; gap:20px; grid-area:1 / 1 / 2 / -1; }
+  .tearoff { --size:88px; margin:0; }
+  .agenda__kicker { font-size:14px; }
+  .agenda__copy strong { font-size:clamp(18px,4.3vw,22px); letter-spacing:-.028em; line-height:1.16; }
+  .agenda__subtitle { display:none; }
+  .agenda__compact>.agenda__cta { grid-area:2 / 1; margin-left:108px; justify-self:start; }
+  .agenda__pager { grid-area:2 / 2; gap:7px; justify-self:end; }
+  .agenda .agenda__cta { font-size:15px; gap:12px; padding-inline:18px; }
+  .agenda .agenda__round { width:42px; height:42px; }
+  .desk { padding-block:26px; }
+  .desk__top h2 { font-size:clamp(26px,6.5vw,35px); }
+  .desk__filters { margin:18px 0 36px; gap:6px; }
+  .desk__filters button { font-size:14px; padding:7px 13px; min-height:40px; }
+  .desk__left { padding-inline:2px; }
+  .almanac { max-width:415px; border-radius:14px; }
+  .almanac::before,.almanac::after { width:9px; height:33px; top:-13px; }
+  .almanac__top { border-radius:14px 14px 0 0; padding:18px 4% 8px; }
+  .almanac__choice { font-size:20px; }
+  .almanac__paper { padding:3% 4% 1%; border-radius:0 0 14px 14px; }
+  .almanac__week { padding-bottom:8px; font-size:13px; }
+  .almanac__days { min-height:0; row-gap:2px; padding-block:7px; }
+  .almanac__days > * { width:min(100%,40px); }
+  .almanac__legend { min-height:41px; font-size:13px; padding-top:1px; }
+  .desk__body { gap:36px; }
+  .listbook__top { margin-bottom:12px; }
+  .listbook__top h3 { font-size:24px; }
+  .listbook__top > span { font-size:15px; }
+  .listbook__items summary { grid-template-columns:1fr 20px; gap:3px 12px; padding:13px 0; }
+  .listbook__items time { font-size:14px; grid-row:1; }
+  .listbook__items summary span { grid-row:2; }
+  .listbook__items summary::after { grid-column:2; grid-row:1/3; }
+  .listbook__items details > div { margin-left:0; font-size:15px; }
+  .listbook__export { gap:8px 20px; margin-block:20px 10px; }
+  .listbook__hint,.desk__footer p,.listbook__notice { font-size:14px; }
+  .desk__footer { padding-top:18px; margin-top:26px; gap:9px; }
+}
+@media(max-width:480px) {
+  .agenda__compact { grid-template-columns: auto 1fr; gap:14px 18px; }
+  .agenda__intro { gap:17px; }
+  .agenda__compact>.agenda__cta { grid-area:2 / 2; margin-left:0; justify-self:start; min-height:43px; }
+  .agenda__pager { grid-area:2 / 1; margin-left:-3px; gap:6px; }
+  .tearoff { --size:87px; }
+  .agenda__copy { gap:6px; }
+  .agenda__kicker { font-size:clamp(12px,3.45vw,15px); gap:.35em; }
+  .agenda__edition::before { margin-right:.35em; }
+  .desk__top { gap:12px; }
+  .agenda .agenda__text { font-size:15px; }
+}
+@media(max-width:370px) {
+  .agenda__intro { gap:14px; }
+  .tearoff { --size:77px; }
+  .agenda__kicker { display:inline; font-size:12px; }
+  .agenda__edition { display:none; }
+  .agenda__pager { gap:3px; }
+  .agenda__copy strong { font-size:17px; }
+  .desk__filters button { padding:7px 10px; font-size:13px; }
+  .desk__filters { gap:5px; }
+  .almanac__choice { font-size:18px; }
+  .almanac__legend { font-size:12px; }
+}
+
+.desk__lead { color:var(--soft); margin-top:12px; font-size:17px; }
+.desk__filters { margin-block:19px 45px; }
+.desk__filters button:not([data-topic=all])[aria-pressed=true] { background:#ffd387; border-color:#ffd387; box-shadow:inset 0 -3px 0 #bf7b1d77; }
+.agenda .agenda__poster { display:inline-flex; align-items:center; gap:9px; border-radius:30px; padding:10px 15px; border:1px solid #b8dfd488; min-height:47px; font-size:15px; font-weight:550; }
+.agenda__poster svg { width:20px; height:20px; }
+.agenda__poster:hover { color:var(--sunlight); border-color:currentColor; }
+.plan-dialog { border:none; padding:0; border-radius:20px; max-height:96dvh; width:min(490px,96vw); max-width:96vw; background:var(--sea); color:white; }
+.plan-dialog::backdrop { background:#001d1bd9; }
+.plan-dialog__inner { padding:14px 18px 18px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.plan-dialog__top { width:100%; display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.plan-dialog__top h3 { font-size:clamp(17px,4.6vw,23px); font-weight:575; margin:0; }
+.plan-dialog__preview img { width:auto; max-width:100%; margin:auto; max-height:min(1024px,calc(94dvh - 182px)); border-radius:10px; }
+.plan-dialog__inner .agenda__cta { width:100%; min-height:48px; font-size:16px; }
+html:has(.plan-dialog[open]) {overflow:hidden;}
+@media(max-width:700px) {
+ .desk__lead { font-size:15px; margin-top:11px; }
+ .desk__filters { margin-block:15px 36px; }
+ .plan-dialog__inner { padding:12px; }
+ .listbook__export { gap:10px 18px; }
+}
+@media(max-width:520px) {
+ .agenda__compact { padding-block:17px 13px; gap:6px; min-height:121px; }
+ .agenda__compact>.agenda__cta { display:none; }
+ .agenda__intro { display:grid; grid-template-columns:auto 1fr auto; gap:13px; grid-row:1; }
+ .agenda__intro .tearoff { grid-area:auto; --size:80px; margin:0; }
+ .agenda__intro .agenda__copy { grid-area:auto; gap:4px; }
+ .agenda__intro::after { content:""; width:10px; height:10px; border-top:2px solid var(--sun); border-right:2px solid var(--sun); transform:rotate(45deg); margin-right:2px; }
+ .agenda__compact>.agenda__pager { display:none; }
+ .agenda__kicker { font-size:clamp(12px,3.5vw,14px); }
+ .agenda__edition { display:none; }
+ .agenda__kicker:after { content:" 2027"; }
+ .agenda__copy strong { font-size:clamp(16px,4.7vw,20px); }
+ .desk__filters button { font-size:14px; padding:8px 11px; }
+}
+@media(max-width:365px) {
+ .agenda__intro { gap:10px; }
+ .agenda__intro .tearoff { --size:71px; }
+ .agenda__kicker { display:block; }
+ .agenda__kicker:after { content:""; }
+ .desk__filters button { padding-inline:9px; font-size:13px; }
+}
+@media(min-width:1120px) {
+ .desk { padding-block:clamp(38px,3vw,63px) 30px; }
+ .desk__footer { margin-top:38px; }
+ .listbook__items summary { padding-block:14px; }
 }
 
 </style>
@@ -5209,7 +4576,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
         <a href="#it" data-nav="it" aria-label="IT-решения"><span class="nav__long">IT-решения</span><span class="nav__short">IT</span></a>
-        <a href="#bulletin"><span class="nav__long">Бухгалтеру</span><span class="nav__short">Новости</span></a>
+        <a href="#calendar">Календарь</a>
         <a href="#about" aria-label="Об агентстве"><span class="nav__long">Об агентстве</span><span class="nav__short">О нас</span></a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -5240,7 +4607,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 Москва и Московская область
               </p>
               <h1 id="home-title" tabindex="-1">Бухгалтерия<br>и IT для бизнеса</h1>
-              <p class="lede">Ведём учёт, сдаём отчётность и&nbsp;проверяем договоры для ИП и&nbsp;компаний. Автоматизируем сверку оплат.</p>
+              <p class="lede">Ведём учёт для ИП и&nbsp;компаний. Проверяем договоры и&nbsp;автоматизируем работу с&nbsp;документами.</p>
               <div class="actions">
                 <a class="btn btn--primary btn--arrow" href="#prices">
                   <span>Рассчитать цену</span>
@@ -5269,14 +4636,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <a class="btn btn--primary" href="#demo"><span class="btn__long">Попробовать демо</span><span class="btn__short">К демо</span></a>
                 <button class="btn btn--ghost" type="button" data-contact="IT-решения">Обсудить проект</button>
               </div>
-              <a class="work-link" href="https://iconzrus.github.io/cases/works.html#g-money" target="_blank" rel="noopener noreferrer" aria-label="Работы Юрия Бишеля. Табель и сверка оплат. Откроется в новой вкладке">
+              <a class="work-link" href="https://iconzrus.github.io/cases/works.html#g-money" target="_blank" rel="noopener noreferrer" aria-label="Работы Юрия Бишеля. Табель и учёт платежей. Откроется в новой вкладке">
                 <span class="work-link__photo" aria-hidden="true"></span>
                 <span class="work-link__text">
                   <span class="work-link__name">
                     Работы Юрия Бишеля
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5h9v9M19 5L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 19H5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
-                  <span class="work-link__note">Табель и сверка оплат</span>
+                  <span class="work-link__note">Табель и учёт платежей</span>
                 </span>
               </a>
             </div>
@@ -5288,139 +4655,130 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </section>
 
-    <section class="match" id="reconcile" hidden aria-labelledby="match-title">
-  <div class="container match__inner">
-    <a class="match__back" href="#home">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>На главную</span>
+    <div id="home-content">
+<section id="calendar" class="agenda" aria-label="Календарь бухгалтера на 2027 год">
+  <div class="container agenda__compact" data-agenda-compact hidden>
+    <a class="agenda__intro" href="#calendar" aria-controls="agenda-desk" aria-expanded="false">
+      <span class="tearoff" aria-hidden="true">
+        <span class="tearoff__leaf">
+          <span data-slip-month>2027</span>
+          <b data-slip-day></b>
+          <small data-slip-weekday></small>
+        </span>
+      </span>
+      <span class="agenda__copy" aria-live="polite" aria-atomic="true">
+        <span class="agenda__kicker">Календарь бухгалтера <span class="agenda__edition">2027</span></span>
+        <span class="agenda__visually-hidden" data-slip-date></span>
+        <strong data-slip-title>Сроки для ИП и компаний</strong>
+        <span class="agenda__subtitle" data-slip-description>Даты отчётности и уплаты налогов</span>
+      </span>
     </a>
-
-    <div class="match__grid">
-      <div class="match__head">
-        <p class="match__eyebrow"><span class="match__dot" aria-hidden="true"></span>Учебный пример</p>
-        <h1 class="match__title" id="match-title" tabindex="-1">Все ли счета оплачены?</h1>
-        <p class="match__lead">Выставили три счёта и получили четыре платежа. Проверьте, вся ли сумма поступила.</p>
-      </div>
-
-      <div class="match__stage">
-        <div class="match__folder" aria-hidden="true"><span class="match__tab"></span></div>
-        <div class="match__sheet">
-          <span class="match__punch match__punch--a" aria-hidden="true"></span>
-          <span class="match__punch match__punch--b" aria-hidden="true"></span>
-          <span class="match__punch match__punch--c" aria-hidden="true"></span>
-
-          <div class="match__sheet-head">
-            <h2 class="match__sheet-title">Ведомость</h2>
-            <span class="match__stamp" aria-hidden="true"><span>Оплачено</span></span>
+    <div class="agenda__pager" role="group" aria-label="Листать сроки">
+      <button class="agenda__round" type="button" data-slip-shift="-1" aria-label="Предыдущая дата">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg>
+      </button>
+      <button class="agenda__round" type="button" data-slip-shift="1" aria-label="Следующая дата">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <a class="agenda__cta" href="#calendar" aria-controls="agenda-desk" aria-expanded="false">
+      <span>Все сроки</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="container desk" id="agenda-desk" hidden>
+    <div class="desk__top">
+      <h2 id="agenda-title">Календарь бухгалтера</h2>
+      <button type="button" class="agenda__round desk__close" aria-label="Свернуть календарь">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="desk__lead">Выберите одну или несколько тем. Можно скачать даты или сохранить памятку.</p>
+    <div class="desk__filters" role="group" aria-label="Темы календаря, можно выбрать несколько">
+      <button type="button" data-topic="all" aria-pressed="true">Все темы</button>
+      <button type="button" data-topic="ip" aria-pressed="false">ИП на УСН</button>
+      <button type="button" data-topic="ooo" aria-pressed="false">ООО на УСН</button>
+      <button type="button" data-topic="staff" aria-pressed="false">Сотрудники</button>
+      <button type="button" data-topic="vat" aria-pressed="false">НДС</button>
+    </div>
+    <div class="desk__body">
+      <div class="desk__left">
+        <div class="almanac">
+          <div class="almanac__top">
+            <button type="button" class="agenda__round" data-month-shift="-1" aria-label="Предыдущий месяц">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg>
+            </button>
+            <label class="almanac__choice">
+              <select aria-label="Месяц в 2027 году" data-month-select></select>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <button type="button" class="agenda__round" data-month-shift="1" aria-label="Следующий месяц">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>
+            </button>
           </div>
-
-          <div class="match__slips-wrap">
-            <p class="match__slips-title">Поступления из банка</p>
-            <div class="match__tray">
-            <ul class="match__slips" role="list" aria-label="Четыре поступления из банка">
-              <li class="slip" data-slip data-pay="0" data-for="43" style="--rot:-1.4deg">
-                <span class="slip__id">№ 43</span>
-                <span class="slip__sum">12 000 ₽</span>
-              </li>
-              <li class="slip" data-slip data-pay="1" data-for="41" style="--rot:0.9deg">
-                <span class="slip__id">№ 41</span>
-                <span class="slip__sum">18 000 ₽</span>
-              </li>
-              <li class="slip" data-slip data-pay="2" data-for="42" style="--rot:-0.7deg">
-                <span class="slip__id">№ 42</span>
-                <span class="slip__sum">15 000 ₽</span>
-              </li>
-              <li class="slip" data-slip data-pay="3" data-for="42" style="--rot:1.3deg">
-                <span class="slip__id">№ 42</span>
-                <span class="slip__sum">5 000 ₽</span>
-              </li>
-            </ul>
-            <div class="match__sum" hidden></div>
+          <div class="almanac__paper">
+            <div class="almanac__week" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="almanac__days" role="group" aria-label="Выбрать дату с делами"></div>
+            <div class="almanac__legend">
+              <span>Дни со сроками</span>
+              <button type="button" data-whole-month hidden>Весь месяц</button>
             </div>
           </div>
-          <div class="match__table-wrap">
-            <table class="match__table">
-              <caption class="match__sr">Сверка поступлений с тремя счетами</caption>
-              <thead>
-                <tr>
-                  <th scope="col" class="match__th-ico"><span class="match__sr">Отметка</span></th>
-                  <th scope="col">Счёт</th>
-                  <th scope="col" class="match__num">К оплате</th>
-                  <th scope="col" class="match__num">Из банка</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="match__row" data-row="41">
-                  <td class="match__ico" aria-hidden="true"><span class="match__mark">
-                    <svg class="match__check" viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="match__bang">!</span>
-                  </span></td>
-                  <th scope="row" class="match__id">№ 41</th>
-                  <td class="match__num" data-due>18 000 ₽</td>
-                  <td class="match__num match__paid" data-paid>
-                    <span class="match__paid-sum">0 ₽</span>
-                    <span class="match__paid-note" data-note></span>
-                  </td>
-                </tr>
-                <tr class="match__row" data-row="42">
-                  <td class="match__ico" aria-hidden="true"><span class="match__mark">
-                    <svg class="match__check" viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="match__bang">!</span>
-                  </span></td>
-                  <th scope="row" class="match__id">№ 42</th>
-                  <td class="match__num" data-due>24 000 ₽</td>
-                  <td class="match__num match__paid" data-paid>
-                    <span class="match__paid-sum">0 ₽</span>
-                    <span class="match__paid-note" data-note></span>
-                  </td>
-                </tr>
-                <tr class="match__row" data-row="43">
-                  <td class="match__ico" aria-hidden="true"><span class="match__mark">
-                    <svg class="match__check" viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="match__bang">!</span>
-                  </span></td>
-                  <th scope="row" class="match__id">№ 43</th>
-                  <td class="match__num" data-due>12 000 ₽</td>
-                  <td class="match__num match__paid" data-paid>
-                    <span class="match__paid-sum">0 ₽</span>
-                    <span class="match__paid-note" data-note></span>
-                  </td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr class="match__total-row">
-                  <td class="match__total-label" colspan="2">Итого</td>
-                  <td class="match__num match__total" id="match-total-due">54 000 ₽</td>
-                  <td class="match__num match__total match__total--paid" id="match-total-paid">0 ₽</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
-          <div class="match__status" id="match-result" aria-live="polite" aria-atomic="true">
-            <p class="match__status-main" id="match-status-main">3 счёта, 4 платежа</p>
-            <p class="match__status-note" id="match-status-note"></p>
-          </div>
         </div>
       </div>
-      <div class="match__action">
-        <button class="match__run" id="match-run" type="button">Сверить оплаты</button>
-        <button class="match__copy" id="match-copy" type="button" aria-live="polite" hidden>Скопировать напоминание</button>
-        <button class="match__contact" type="button" data-contact="IT-решения" data-subject="Сверка оплат со счетами" hidden>
-          <span>Обсудить автоматизацию</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="match__manual" id="match-manual" hidden>
-          <p class="match__manual-hint">Текст выделен. Скопируйте его вручную.</p>
-          <textarea class="match__manual-text" id="match-manual-text" readonly rows="4" aria-label="Текст напоминания"></textarea>
+      <div class="listbook">
+        <div class="listbook__top">
+          <h3 data-plan-title>Дела на месяц</h3>
+          <span data-plan-count></span>
         </div>
+        <p class="agenda__visually-hidden" role="status" aria-atomic="true" data-plan-status></p>
+        <div data-plan-empty hidden>
+          <p>В этом месяце нет сроков по выбранной теме в нашей подборке.</p>
+          <button type="button" class="agenda__text" data-plan-jump></button>
+        </div>
+        <ul class="listbook__items" role="list"></ul>
+        <div class="listbook__export">
+          <button class="agenda__cta" type="button" data-export="view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <span>Скачать сроки</span>
+          </button>
+          <button type="button" class="agenda__text" data-export="year">За весь год</button>
+          <button class="agenda__poster" type="button" data-poster aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 4-5 5 6"/></svg>
+            <span>Памятка</span>
+          </button>
+        </div>
+        <p class="listbook__hint" data-export-hint>Файл .ics можно открыть в своём календаре. Сроки сохранятся как события на весь день.</p>
+        <p class="listbook__notice" role="status" data-export-status></p>
+      </div>
+    </div>
+    <div class="desk__footer">
+      <p data-desk-scope>Подборка на 2027 год. Здесь только часть сроков. Проверьте, какие относятся к вашему бизнесу.</p>
+      <div>
+        <a class="agenda__text" href="https://www.nalog.gov.ru/rn77/calendar/" target="_blank" rel="noopener noreferrer">Календарь ФНС <span aria-hidden="true">↗</span></a>
+        <a class="agenda__text" href="#bulletin">Новости для бизнеса <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
-  <div class="match__flight" aria-hidden="true"></div>
+  <dialog class="plan-dialog" aria-labelledby="plan-dialog-title">
+    <div class="plan-dialog__inner">
+      <div class="plan-dialog__top">
+        <h3 id="plan-dialog-title">Памятка со сроками</h3>
+        <button type="button" class="agenda__round" aria-label="Закрыть памятку" data-close-poster autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="plan-dialog__preview"></div>
+      <a class="agenda__cta" data-poster-file download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Сохранить картинку
+      </a>
+    </div>
+  </dialog>
+  <noscript><div class="container"><a href="https://www.nalog.gov.ru/rn77/calendar/" target="_blank" rel="noopener noreferrer">Смотреть сроки в календаре ФНС ↗</a></div></noscript>
 </section>
 
-    <div id="home-content">
   <section id="services" class="services" aria-labelledby="services-title">
     <div class="container">
       <div class="services__head">
@@ -5573,6 +4931,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
           <button class="btn btn--primary quote-cta" id="quote-cta" type="button" data-contact="Бухгалтерия" data-subject="Расчёт за месяц. ИП, УСН «Доходы», 1–10 документов, без сотрудников, итого 7 000 ₽ в месяц">Обсудить расчёт</button>
+          <a href="#calendar" id="quote-calendar" class="quote-calendar" data-topics="ip">
+            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M4 10h16M8 3v5m8-5v5m-8 6h2m4 0h2M8 17h2"/></svg>
+            <span>Сроки для ИП на УСН</span>
+          </a>
         </div>
       </div>
     </div>
@@ -5597,7 +4959,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2 class="start__title" id="start-title">Как начать работу</h2>
 
       <div class="start__list">
-        <details class="start__item" name="starting" open>
+        <details class="start__item" name="starting" data-file="start-opening.txt" open>
           <summary class="start__head">
             <span class="start__num" aria-hidden="true">1</span>
             <span class="start__q">Открываю бизнес</span>
@@ -5606,11 +4968,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </span>
           </summary>
           <div class="start__body">
-            <p>Расскажите о своей деятельности, сотрудниках и работе с клиентами. Подберём форму и соберём документы для старта.</p>
+            <p class="start__lead">Обсудим, что вам подходит, ИП или ООО, и какие расходы нужно учесть на старте.</p>
+            <h3 class="start__prep">Что подготовить к разговору</h3>
+            <ul class="start__check">
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Что и кому продаёте</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>На какую выручку и расходы рассчитываете</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Кто будет владельцем и сколько будет сотрудников</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Как будете принимать оплату</span>
+                </label>
+              </li>
+            </ul>
+            <div class="start__foot" hidden>
+              <span class="start__status" role="status" aria-live="polite">Готово 0 из 4</span>
+              <button class="start__dl" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Скачать список</span>
+              </button>
+            </div>
           </div>
         </details>
 
-        <details class="start__item" name="starting">
+        <details class="start__item" name="starting" data-file="start-accountant.txt">
           <summary class="start__head">
             <span class="start__num" aria-hidden="true">2</span>
             <span class="start__q">Меняю бухгалтера</span>
@@ -5619,11 +5015,45 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </span>
           </summary>
           <div class="start__body">
-            <p>Посмотрим последний отчётный период и составим список того, что нужно забрать у прежнего бухгалтера. Отдельно проверим остатки базы 1С.</p>
+            <p class="start__lead">Составим список того, что запросить у прежнего бухгалтера. Уточним, кто отвечает за ближайшие сроки.</p>
+            <h3 class="start__prep">Что подготовить к разговору</h3>
+            <ul class="start__check">
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Дата передачи дел и кто сдаёт ближайший отчёт</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Где ведётся учёт и есть ли копия базы</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Последние сданные отчёты с подтверждениями</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Недостающие документы и открытые требования</span>
+                </label>
+              </li>
+            </ul>
+            <div class="start__foot" hidden>
+              <span class="start__status" role="status" aria-live="polite">Готово 0 из 4</span>
+              <button class="start__dl" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Скачать список</span>
+              </button>
+            </div>
           </div>
         </details>
 
-        <details class="start__item" name="starting">
+        <details class="start__item" name="starting" data-file="start-restore.txt">
           <summary class="start__head">
             <span class="start__num" aria-hidden="true">3</span>
             <span class="start__q">Восстанавливаю учёт</span>
@@ -5632,7 +5062,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </span>
           </summary>
           <div class="start__body">
-            <p>Скажите, за какой период есть пробелы в учёте. Посмотрим, что сохранилось в документах и базе, а объём и стоимость исправлений согласуем заранее.</p>
+            <p class="start__lead">Сопоставим документы с отчётностью и оценим объём работы до начала исправлений.</p>
+            <h3 class="start__prep">Что подготовить к разговору</h3>
+            <ul class="start__check">
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>За какой период нет отчётности</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Какие выписки сохранились</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Первичные документы и договоры</span>
+                </label>
+              </li>
+              <li>
+                <label class="start__opt">
+                  <input class="start__box" type="checkbox">
+                  <span>Последняя отчётность и требования налоговой</span>
+                </label>
+              </li>
+            </ul>
+            <div class="start__foot" hidden>
+              <span class="start__status" role="status" aria-live="polite">Готово 0 из 4</span>
+              <button class="start__dl" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Скачать список</span>
+              </button>
+            </div>
           </div>
         </details>
       </div>
@@ -5647,36 +5111,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <section id="bulletin" class="bulletin" aria-labelledby="bulletin-title" data-fresh-days="7">
   <div class="container bulletin__grid">
-    <div class="bulletin__cal-col">
-      <div class="cal" data-cal>
-        <span class="cal__ring cal__ring--l" aria-hidden="true"></span>
-        <span class="cal__ring cal__ring--r" aria-hidden="true"></span>
-        <span class="cal__stack" aria-hidden="true"></span>
-        <a class="cal__sheet" href="https://www.nalog.gov.ru/rn77/calendar/" target="_blank" rel="noopener noreferrer" aria-label="Календарь ФНС на сайте nalog.gov.ru, откроется в новой вкладке">
-          <span class="cal__punch cal__punch--l" aria-hidden="true"></span>
-          <span class="cal__punch cal__punch--r" aria-hidden="true"></span>
-          <span class="cal__kicker">Налоговый календарь</span>
-          <span class="cal__date" data-cal-date hidden>
-            <span class="cal__weekday" data-cal-weekday></span>
-            <span class="cal__day" data-cal-day></span>
-            <span class="cal__month" data-cal-month></span>
-            <span class="cal__place"><span class="cal__dot" aria-hidden="true"></span>Сегодня в Москве</span>
-          </span>
-          <span class="cal__month-grid" aria-hidden="true"></span>
-          <span class="cal__cta">
-            <span>Календарь ФНС</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-      </div>
-    </div>
+    <h2 id="bulletin-title" class="bulletin__title">Новости для бизнеса</h2>
+    <p class="bulletin__stamp" data-bulletin-stamp hidden>Подборка на <span data-bulletin-date></span></p>
 
     <div class="bulletin__news">
-      <div class="bulletin__head">
-        <h2 id="bulletin-title" class="bulletin__title">Бухгалтеру</h2>
-        <p class="bulletin__stamp" data-bulletin-stamp hidden>Подборка на <span data-bulletin-date></span></p>
-      </div>
-
       <ul class="bulletin-list" role="list">
         <li class="bulletin-item" data-source="consultant" data-date="2026-12-30"><a href="https://www.consultant.ru/law/review/209933172.html" target="_blank" rel="noopener noreferrer"><span class="bulletin-meta"><time datetime="2026-12-30">30 декабря</time><span>КонсультантПлюс</span></span><span class="bulletin-title">6-НДФЛ за I квартал 2027 года. Какую форму рекомендует ФНС</span><span class="bulletin-arrow" aria-hidden="true">↗</span></a></li>
 <li class="bulletin-item" data-source="consultant" data-date="2026-12-30"><a href="https://www.consultant.ru/law/review/209933173.html" target="_blank" rel="noopener noreferrer"><span class="bulletin-meta"><time datetime="2026-12-30">30 декабря</time><span>КонсультантПлюс</span></span><span class="bulletin-title">Как уплатить технологический сбор и оформить возврат</span><span class="bulletin-arrow" aria-hidden="true">↗</span></a></li>
@@ -5684,18 +5122,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <li class="bulletin-item" data-source="fns" data-date="2026-12-29"><a href="https://www.nalog.gov.ru/rn77/news/activities_fts/16685671/" target="_blank" rel="noopener noreferrer"><span class="bulletin-meta"><time datetime="2026-12-29">29 декабря</time><span>ФНС России</span></span><span class="bulletin-title">Авансы по НДФЛ для иностранных работников. Что меняется с 2027 года</span><span class="bulletin-arrow" aria-hidden="true">↗</span></a></li>
       </ul>
 
-      <p class="bulletin__empty" data-bulletin-empty>Читайте разъяснения налоговой службы и обзоры изменений в законодательстве на сайтах источников.</p>
-
-      <div class="bulletin__links">
-        <a class="bulletin__btn bulletin__btn--fns" aria-label="Все новости ФНС" href="https://www.nalog.gov.ru/rn77/news/" target="_blank" rel="noopener noreferrer">
-          <span><span class="bulletin__prefix">Все новости </span>ФНС</span>
-          <svg class="bulletin__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="bulletin__btn bulletin__btn--cp" aria-label="Обзоры КонсультантПлюс" href="https://www.consultant.ru/legalnews/buh/" target="_blank" rel="noopener noreferrer">
-          <span><span class="bulletin__prefix">Обзоры </span>КонсультантПлюс</span>
-          <svg class="bulletin__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+      <div class="bulletin__empty" data-bulletin-empty>
+        <p class="bulletin__empty-title">Где следить за изменениями</p>
+        <p class="bulletin__empty-text">На сайте ФНС проверяйте новые формы отчётности и сроки уплаты. В обзорах КонсультантПлюс смотрите, как изменения затронут вашу работу.</p>
       </div>
+    </div>
+
+    <div class="bulletin__links">
+      <ul class="bulletin__source-list" role="list">
+        <li>
+          <a class="bulletin__source" href="https://www.nalog.gov.ru/rn77/news/" target="_blank" rel="noopener noreferrer">
+            <svg class="bulletin__glyph" aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M3 10 14 4l11 6v1H3zm1 12h20M2 25h24M6 14v5m5-5v5m6-5v5m5-5v5"/>
+            </svg>
+            <span>Новости ФНС</span>
+            <svg class="bulletin__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="bulletin__source" href="https://www.consultant.ru/legalnews/buh/" target="_blank" rel="noopener noreferrer">
+            <svg class="bulletin__glyph" aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M4 4h16v17a3 3 0 0 0 6 0V9h-6m3 15H7a3 3 0 0 1-3-3zM8 9h8m-8 5h8m-8 5h4"/>
+            </svg>
+            <span>Обзоры КонсультантПлюс</span>
+            <svg class="bulletin__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+      <a class="bulletin__cal-link" href="#calendar">
+        <span>Календарь бухгалтера</span>
+        <svg class="bulletin__ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11.5 4.5L17 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -5951,17 +5408,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </details>
         <details class="acc acc--panel">
           <summary>
-            <h3>Счета и оплаты</h3>
+            <h3>Закрывающие документы</h3>
             <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </summary>
           <div class="acc__body">
-            <p>Сверим реестр счетов с выгрузкой оплат. Вы увидите просрочки, недоплаты и дубли, а таблица или бот подготовит черновики напоминаний, которые вы проверите перед отправкой.</p>
-            <a class="more__link more__link--inline" href="#reconcile">
-              <span>Посмотреть сверку на примере</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <button class="acc__cta" type="button" data-contact="IT-решения" data-subject="Счета и оплаты">
-              <span>Настроить контроль оплат</span>
+            <p>Соберём в одном списке акты и накладные за месяц. Бухгалтер увидит, каких документов не хватает и у кого их запросить. Для каждого контрагента можно подготовить письмо со своим списком.</p>
+            <button class="acc__cta" type="button" data-contact="IT-решения" data-subject="Закрывающие документы">
+              <span>Обсудить сбор документов</span>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -5997,7 +5450,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="about__intro">
       <h2 id="about-title">Агентство «Ай Эдвайс»</h2>
       <p>Ведём бухгалтерию предпринимателей, компаний и некоммерческих организаций в Москве и области. Работаем и с теми, у кого особый порядок учёта, в том числе с адвокатами и ювелирами.</p>
-      <p>Если в конце месяца приходится вручную сверять десятки оплат, бухгалтер объяснит, как учитывать частичные платежи. Юрий настроит сверку, а вы получите список счетов, по которым ещё ждёте деньги.</p>
+      <p>Например, вы каждый месяц оформляете десятки актов. Бухгалтер проверит, какие данные нужны в документах. Юрий настроит их заполнение из вашей таблицы заказов.</p>
       <button type="button" class="btn btn--primary" data-contact="Консультация">Обсудить задачу</button>
     </div>
     <div class="about__faq">
@@ -6627,7 +6080,7 @@ const agencyRates = {
     ],
     [
       "Автоматизация операции",
-      "Например, сверка оплат с заказами",
+      "Например, сбор актов по заказам",
       5000,
       "за задачу",
       true,
@@ -6891,6 +6344,21 @@ const agencyRates = {
         : "Примерно " + totalText + " в месяц";
     }
     if (els.cta) els.cta.setAttribute("data-subject", buildSubject(res, st));
+    var calendar = document.getElementById("quote-calendar");
+    if (calendar) {
+      var topics = [];
+      var label = "Открыть календарь бухгалтера";
+      if (st.mode === 0 || st.mode === 1) {
+        topics.push(st.company === 1 ? "ooo" : "ip");
+        label = "Сроки для " + R.companies[st.company] + " на УСН";
+      }
+      if (st.staff > 0) {
+        label = topics.length ? label + " с сотрудниками" : "Сроки по сотрудникам";
+        topics.push("staff");
+      }
+      calendar.dataset.topics = topics.join(" ");
+      calendar.querySelector("span").textContent = label;
+    }
 
     var changed = totalText !== lastTotal && lastTotal !== "";
     els.total.textContent = totalText;
@@ -7058,545 +6526,697 @@ const agencyRates = {
 })();
 
 ;
-/* Reconcile: paper ledger matching demo. Fictional data only, no network. */
 (function () {
   "use strict";
 
-  var NBSP = "\u00A0";
-  var RUB = NBSP + "\u20BD";
+  var root = document.getElementById("start");
+  if (!root) return;
 
-  var INVOICES = [
-    { id: 41, total: 18000 },
-    { id: 42, total: 24000 },
-    { id: 43, total: 12000 }
-  ];
+  var items = Array.prototype.slice.call(root.querySelectorAll("details.start__item"));
+  if (!items.length) return;
 
-  var PAYMENTS = [
-    { id: 43, total: 12000 },
-    { id: 41, total: 18000 },
-    { id: 42, total: 15000 },
-    { id: 42, total: 5000 }
-  ];
-
-  function formatNum(value) {
-    return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+  function sitePhone() {
+    var el = document.querySelector(".contacts__phone") || document.querySelector('a[href^="tel:"]');
+    if (!el) return "";
+    return el.textContent.replace(/\s+/g, " ").trim();
   }
 
-  function formatRub(value) {
-    return formatNum(value) + RUB;
+  function saveText(name, text) {
+    var blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
   }
 
-  function plural(n, forms) {
-    var a = Math.abs(n) % 100;
-    var b = a % 10;
-    if (a > 10 && a < 20) return forms[2];
-    if (b > 1 && b < 5) return forms[1];
-    if (b === 1) return forms[0];
-    return forms[2];
-  }
+  items.forEach(function (item) {
+    var boxes = Array.prototype.slice.call(item.querySelectorAll("input.start__box"));
+    var foot = item.querySelector(".start__foot");
+    var status = item.querySelector(".start__status");
+    var download = item.querySelector(".start__dl");
+    if (!boxes.length || !foot || !status) return;
 
-  function countWord(n) {
-    var words = {
-      1: ["Один", "Одна"],
-      2: ["Два", "Две"],
-      3: ["Три", "Три"],
-      4: ["Четыре", "Четыре"]
-    };
-    var pair = words[n];
-    if (!pair) return "";
-    return pair[0];
-  }
+    var total = boxes.length;
+    var fileName = item.getAttribute("data-file") || "start-list.txt";
 
-  function reconcile(invoices, payments) {
-    var rows = invoices.map(function (invoice) {
-      var parts = payments.filter(function (p) { return p.id === invoice.id; });
-      var paid = parts.reduce(function (sum, p) { return sum + p.total; }, 0);
-      return {
-        id: invoice.id,
-        due: invoice.total,
-        paid: paid,
-        diff: invoice.total - paid,
-        ok: paid === invoice.total,
-        parts: parts.map(function (p) { return p.total; })
-      };
-    });
-    var totalDue = rows.reduce(function (s, r) { return s + r.due; }, 0);
-    var totalPaid = rows.reduce(function (s, r) { return s + r.paid; }, 0);
-    var shortRows = rows.filter(function (r) { return !r.ok; });
-    return {
-      rows: rows,
-      totalDue: totalDue,
-      totalPaid: totalPaid,
-      shortRows: shortRows,
-      allPaid: shortRows.length === 0
-    };
-  }
-
-  function reasonText(parts) {
-    if (!parts || !parts.length) return "";
-    var list = parts.map(formatNum);
-    var tail;
-    if (list.length === 1) tail = list[0] + RUB;
-    else if (list.length === 2) tail = list[0] + " и " + list[1] + RUB;
-    else tail = list.slice(0, -1).join(", ") + " и " + list[list.length - 1] + RUB;
-    var word = countWord(parts.length);
-    if (!word) {
-      return "Платежи на " + tail;
-    }
-    var form = plural(parts.length, ["платёж", "платежа", "платежей"]);
-    return word + " " + form + " на " + tail;
-  }
-
-  function invoiceCount(invoices) {
-    return invoices.length + " " + plural(invoices.length, ["счёт", "счёта", "счетов"]);
-  }
-
-  function countsText(invoices, payments) {
-    var b = payments.length + " " + plural(payments.length, ["платёж", "платежа", "платежей"]);
-    return invoiceCount(invoices) + ", " + b;
-  }
-
-  function reminderText(model) {
-    var row = model.shortRows[0];
-    if (!row) return "";
-    return "Здравствуйте! По счёту № " + row.id + " получили " + formatRub(row.paid) + " из " +
-      formatRub(row.due) + ". Подскажите, когда ждать оставшиеся " + formatRub(row.diff) + "?";
-  }
-
-  var api = {
-    INVOICES: INVOICES,
-    PAYMENTS: PAYMENTS,
-    reconcile: reconcile,
-    reasonText: reasonText,
-    countsText: countsText,
-    invoiceCount: invoiceCount,
-    formatNum: formatNum,
-    formatRub: formatRub,
-    reminderText: reminderText
-  };
-
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = api;
-  }
-
-  if (typeof document === "undefined") return;
-
-  function init() {
-    var root = document.getElementById("reconcile");
-    if (!root) return;
-    var runBtn = root.querySelector("#match-run");
-    var copyBtn = root.querySelector("#match-copy");
-    var contactEl = root.querySelector(".match__contact");
-    var rowsEl = root.querySelector(".match__table tbody");
-    var totalDueEl = root.querySelector("#match-total-due");
-    var totalPaidEl = root.querySelector("#match-total-paid");
-    var statusMain = root.querySelector("#match-status-main");
-    var statusNote = root.querySelector("#match-status-note");
-    var layer = root.querySelector(".match__flight");
-    var manualEl = root.querySelector("#match-manual");
-    var manualText = root.querySelector("#match-manual-text");
-    if (!runBtn || !rowsEl || !totalDueEl || !totalPaidEl || !statusMain || !statusNote || !layer) return;
-
-    var head = root.querySelector(".match__title");
-    var lead = root.querySelector(".match__lead");
-    var trayTitle = root.querySelector(".match__slips-title");
-    var formula = root.querySelector(".match__sum");
-    var slipList = root.querySelector(".match__slips");
-    var idle = { head: head.textContent, lead: lead.textContent, title: trayTitle.textContent };
-    var original = reconcile(INVOICES, PAYMENTS);
-    var missing = original.shortRows[0];
-    var copySequence = 0;
-    var slips = Array.prototype.slice.call(root.querySelectorAll("[data-slip]"));
-    var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    var FLIGHT_DUR = 560;
-    var FLIGHT_DELAYS = [60, 310, 560, 810];
-    var COPY_IDLE = "Скопировать напоминание";
-    var COPY_DONE = "Скопировано";
-
-    var phase = "idle";
-    var arrivedCount = 0;
-    var landed = {};
-    var flightAnims = [];
-    var finishTimer = 0;
-    var hitTimers = [];
-    var settleTimer = 0;
-    var manualOpen = false;
-
-    function motionOk() {
-      if (reducedQuery && reducedQuery.matches) return false;
-      var probe = document.createElement("span");
-      return typeof probe.animate === "function";
-    }
-
-    function setText(el, text) {
-      if (el && el.textContent !== text) el.textContent = text;
-    }
-
-    function clearHitTimers() {
-      for (var i = 0; i < hitTimers.length; i++) window.clearTimeout(hitTimers[i]);
-      hitTimers = [];
-      if (settleTimer) {
-        window.clearTimeout(settleTimer);
-        settleTimer = 0;
-      }
-      totalPaidEl.classList.remove("is-settled");
-    }
-
-    function paidInFull() {
-      var list = PAYMENTS.slice();
-      var shortRow = reconcile(INVOICES, PAYMENTS).shortRows[0];
-      if (shortRow) list.push({ id: shortRow.id, total: shortRow.diff });
-      return list;
-    }
-
-    function arrivedModel() {
-      if (phase === "done") return reconcile(INVOICES, paidInFull());
-      if (phase === "flying") {
-        var arrived = PAYMENTS.filter(function (p, i) { return !!landed[i]; });
-        return reconcile(INVOICES, arrived);
-      }
-      return reconcile(INVOICES, PAYMENTS.slice(0, arrivedCount));
-    }
-
-    function paint() {
-      var model = arrivedModel();
-      var marked = phase === "checked" || phase === "done";
-
-      model.rows.forEach(function (row) {
-        var tr = rowsEl.querySelector('[data-row="' + row.id + '"]');
-        if (!tr) return;
-        var dueCell = tr.querySelector("[data-due]");
-        var sumEl = tr.querySelector(".match__paid-sum");
-        var noteEl = tr.querySelector("[data-note]");
-        if (dueCell) setText(dueCell, formatRub(row.due));
-        if (sumEl) setText(sumEl, formatRub(row.paid));
-        if (noteEl) setText(noteEl, phase === "checked" && !row.ok ? "не хватает " + formatRub(row.diff) : "");
-        tr.classList.toggle("match__row--ok", marked && row.ok);
-        tr.classList.toggle("match__row--short", phase === "checked" && !row.ok);
+    function refresh() {
+      var done = 0;
+      boxes.forEach(function (box) {
+        if (box.checked) done += 1;
       });
-
-      setText(totalDueEl, formatRub(model.totalDue));
-      setText(totalPaidEl, formatRub(model.totalPaid));
-
-      formula.hidden = !marked;
-      if (marked) {
-        slipList.setAttribute("aria-hidden", "true");
-        var shown = model.rows.find(function (row) { return row.id === missing.id; });
-        setText(trayTitle, "Платежи по счёту № " + shown.id);
-        setText(formula, shown.parts.map(formatNum).join(" + ") + " = " + formatRub(shown.paid));
-      } else {
-        slipList.removeAttribute("aria-hidden");
-        setText(trayTitle, idle.title);
-      }
-      if (phase === "idle") {
-        setText(head, idle.head);
-        setText(lead, idle.lead);
-        setText(statusMain, countsText(INVOICES, PAYMENTS));
-        setText(statusNote, "");
-        setText(runBtn, "Сверить оплаты");
-      } else if (phase === "flying") {
-        setText(statusMain, "Сверяем суммы по поступлениям");
-        setText(statusNote, "");
-        setText(runBtn, "Сверяем…");
-      } else if (phase === "checked") {
-        var shortRow = model.shortRows[0];
-        if (shortRow) {
-          setText(statusMain, "По счёту № " + shortRow.id + " не хватает " + formatRub(shortRow.diff));
-          setText(head, "Не хватает " + formatRub(shortRow.diff));
-          setText(lead, "«" + reminderText(model) + "»");
-          setText(statusNote, "Для клиента готово напоминание");
-          setText(runBtn, "Учесть доплату " + formatRub(shortRow.diff));
-        } else {
-          setText(statusMain, "Все " + invoiceCount(INVOICES) + " оплачены");
-          setText(statusNote, "");
-          setText(runBtn, "Повторить пример");
-        }
-      } else {
-        setText(head, "Все счета оплачены");
-        setText(lead, "Последние " + formatRub(missing.diff) + " поступили. Сумма по выписке совпала с суммой трёх счетов.");
-        setText(statusMain, "Все " + invoiceCount(INVOICES) + " оплачены");
-        setText(statusNote, "Остаток по счетам " + formatRub(model.totalDue - model.totalPaid));
-        setText(runBtn, "Повторить пример");
-      }
-
-      if (copyBtn) copyBtn.hidden = phase !== "checked";
-      if (contactEl) contactEl.hidden = phase !== "done";
+      var complete = done === total;
+      status.textContent = complete ? "К встрече готовы" : "Готово " + done + " из " + total;
+      status.classList.toggle("is-done", complete);
     }
 
-    function setPhase(next) {
-      phase = next;
-      root.classList.toggle("is-checked", next === "checked");
-      root.classList.toggle("is-done", next === "done");
-      root.classList.toggle("is-flying", next === "flying");
-      runBtn.setAttribute("aria-disabled", String(next === "flying"));
-      if (next === "flying") runBtn.setAttribute("aria-busy", "true");
-      else runBtn.removeAttribute("aria-busy");
-      if (next !== "checked") resetCopy();
-      paint();
-    }
+    item.addEventListener("change", function (event) {
+      var target = event.target;
+      if (!target || !target.classList || !target.classList.contains("start__box")) return;
+      refresh();
+    });
 
-    function removeClone(clone) {
-      if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
-    }
-
-    function clearFlight() {
-      if (finishTimer) {
-        window.clearTimeout(finishTimer);
-        finishTimer = 0;
-      }
-      window.removeEventListener("scroll", onViewportShift);
-      window.removeEventListener("resize", onViewportShift);
-      var list = flightAnims;
-      flightAnims = [];
-      for (var i = 0; i < list.length; i++) {
-        var entry = list[i];
-        if (entry.anim) {
-          entry.anim.onfinish = null;
-          entry.anim.oncancel = null;
-          try { entry.anim.cancel(); } catch (err) {}
-        }
-        removeClone(entry.clone);
-      }
-    }
-
-    function onViewportShift() {
-      if (phase === "flying") finishFlightNow();
-    }
-
-    function markSlipsGone() {
-      for (var i = 0; i < slips.length; i++) slips[i].classList.add("is-gone");
-    }
-
-    function flashCell(rowId) {
-      if (!motionOk()) return;
-      var tr = rowsEl.querySelector('[data-row="' + rowId + '"]');
-      var sumEl = tr ? tr.querySelector(".match__paid-sum") : null;
-      if (!sumEl) return;
-      sumEl.classList.remove("is-hit");
-      void sumEl.offsetWidth;
-      sumEl.classList.add("is-hit");
-      hitTimers.push(window.setTimeout(function () { sumEl.classList.remove("is-hit"); }, 360));
-    }
-
-    function arrive(index, rowId) {
-      if (phase !== "flying" || landed[index]) return;
-      landed[index] = true;
-      arrivedCount += 1;
-      paint();
-      flashCell(rowId);
-      if (arrivedCount >= PAYMENTS.length) finishFlightNow();
-    }
-
-    function finishFlightNow() {
-      if (phase !== "flying") return;
-      clearFlight();
-      arrivedCount = PAYMENTS.length;
-      for (var i = 0; i < PAYMENTS.length; i++) landed[i] = true;
-      markSlipsGone();
-      setPhase("checked");
-    }
-
-    function startFlight() {
-      if (phase !== "idle") return;
-      clearHitTimers();
-      if (!motionOk()) {
-        arrivedCount = PAYMENTS.length;
-        markSlipsGone();
-        setPhase("checked");
-        return;
-      }
-      clearFlight();
-      for (var s = 0; s < slips.length; s++) slips[s].classList.remove("is-gone");
-      arrivedCount = 0;
-      landed = {};
-      setPhase("flying");
-
-      var total = FLIGHT_DELAYS[FLIGHT_DELAYS.length - 1] + FLIGHT_DUR;
-      slips.forEach(function (slip, i) {
-        var pay = PAYMENTS[i];
-        var row = rowsEl.querySelector('[data-row="' + pay.id + '"]');
-        var target = row ? row.querySelector("[data-paid]") : null;
-        if (!pay || !target || Number(slip.getAttribute("data-for")) !== pay.id || !slip.animate) {
-          arrive(i, pay ? pay.id : 0);
-          return;
-        }
-        var from = slip.getBoundingClientRect();
-        var to = target.getBoundingClientRect();
-        var clone = slip.cloneNode(true);
-        clone.classList.remove("is-gone");
-        clone.classList.add("is-copy");
-        clone.removeAttribute("data-slip");
-        clone.removeAttribute("data-pay");
-        clone.setAttribute("aria-hidden", "true");
-        clone.style.left = from.left + "px";
-        clone.style.top = from.top + "px";
-        clone.style.width = from.width + "px";
-        clone.style.height = from.height + "px";
-        layer.appendChild(clone);
-        slip.classList.add("is-gone");
-
-        var sx = (to.left + to.width / 2) - (from.left + from.width / 2);
-        var sy = (to.top + to.height * 0.42) - (from.top + from.height / 2);
-        var rot = (slip.style.getPropertyValue("--rot") || "0deg").trim();
-        var delay = FLIGHT_DELAYS[i] || (i * 220);
-        var anim = clone.animate([
-          { transform: "translate(0px, 0px) rotate(" + rot + ")", opacity: 1 },
-          { transform: "translate(" + (sx * 0.55) + "px, " + (sy * 0.35 - 26) + "px) rotate(-6deg) scale(1.05)", opacity: 1, offset: 0.55 },
-          { transform: "translate(" + sx + "px, " + sy + "px) rotate(5deg) scale(0.68)", opacity: 0 }
-        ], {
-          duration: FLIGHT_DUR,
-          delay: delay,
-          easing: "cubic-bezier(0.34, 0.08, 0.38, 1)",
-          fill: "both"
+    if (download) {
+      download.addEventListener("click", function () {
+        var q = item.querySelector(".start__q");
+        var lines = ["Что подготовить к разговору", q ? q.textContent.trim() : "", ""];
+        boxes.forEach(function (box) {
+          var label = box.parentNode ? box.parentNode.querySelector("span") : null;
+          lines.push((box.checked ? "[x] " : "[ ] ") + (label ? label.textContent.trim() : ""));
         });
-        flightAnims.push({ anim: anim, clone: clone });
-        anim.onfinish = function () {
-          removeClone(clone);
-          arrive(i, pay.id);
-        };
-      });
-
-      finishTimer = window.setTimeout(finishFlightNow, total + 90);
-      window.addEventListener("scroll", onViewportShift, { passive: true });
-      window.addEventListener("resize", onViewportShift);
-    }
-
-    function settle() {
-      if (phase !== "checked") return;
-      clearHitTimers();
-      closeManual();
-      arrivedCount = PAYMENTS.length;
-      setPhase("done");
-      if (motionOk()) {
-        totalPaidEl.classList.remove("is-settled");
-        void totalPaidEl.offsetWidth;
-        totalPaidEl.classList.add("is-settled");
-        settleTimer = window.setTimeout(function () {
-          settleTimer = 0;
-          totalPaidEl.classList.remove("is-settled");
-        }, 480);
-      }
-    }
-
-    function resetAll() {
-      clearFlight();
-      clearHitTimers();
-      closeManual();
-      resetCopy();
-      arrivedCount = 0;
-      landed = {};
-      for (var i = 0; i < slips.length; i++) slips[i].classList.remove("is-gone");
-      var sums = rowsEl.querySelectorAll(".match__paid-sum");
-      for (var j = 0; j < sums.length; j++) sums[j].classList.remove("is-hit");
-      setPhase("idle");
-    }
-
-    /* ---------- Copy reminder ---------- */
-    function resetCopy() {
-      copySequence++;
-      closeManual();
-      if (copyBtn) setText(copyBtn, COPY_IDLE);
-    }
-
-    function closeManual() {
-      if (!manualOpen) return;
-      manualOpen = false;
-      if (manualEl) manualEl.hidden = true;
-      document.removeEventListener("pointerdown", onDocPointerDown, true);
-      document.removeEventListener("keydown", onDocKeyDown, true);
-    }
-
-    function openManual(text) {
-      if (!manualEl || !manualText) return;
-      manualOpen = true;
-      manualText.value = text;
-      manualEl.hidden = false;
-      try {
-        manualText.focus();
-        manualText.select();
-      } catch (err) {}
-      document.addEventListener("pointerdown", onDocPointerDown, true);
-      document.addEventListener("keydown", onDocKeyDown, true);
-    }
-
-    function onDocKeyDown(e) {
-      if (e.key === "Escape") {
-        closeManual();
-        e.stopPropagation();
-        if (copyBtn) copyBtn.focus({ preventScroll: true });
-      }
-    }
-
-    function onDocPointerDown(e) {
-      if (manualEl && e.target && manualEl.contains(e.target)) return;
-      closeManual();
-    }
-
-    function onDocPointerDownReset(e) {
-      if (!copyBtn || copyBtn.textContent !== COPY_DONE) return;
-      if (copyBtn.contains(e.target)) return;
-      setText(copyBtn, COPY_IDLE);
-    }
-
-    function copyReminder() {
-      if (phase !== "checked") return;
-      var text = reminderText(original);
-      var action = ++copySequence;
-      function done() {
-        if (action !== copySequence) return;
-        setText(copyBtn, COPY_DONE);
-        closeManual();
-      }
-      function fallback() {
-        if (action !== copySequence) return;
-        openManual(text);
-      }
-      var clip = (typeof navigator !== "undefined" && navigator.clipboard) || null;
-      if (clip && typeof clip.writeText === "function") {
-        try {
-          var promise = clip.writeText(text);
-          if (promise && typeof promise.then === "function") {
-            promise.then(done, fallback);
-            return;
-          }
-          done();
-          return;
-        } catch (err) {
-          fallback();
-          return;
+        var tel = sitePhone();
+        if (tel) {
+          lines.push("", "Телефон " + tel);
         }
-      }
-      fallback();
-    }
-
-    /* ---------- Events ---------- */
-    runBtn.addEventListener("click", function () {
-      if (phase === "flying") return;
-      if (phase === "idle") startFlight();
-      else if (phase === "checked") settle();
-      else if (phase === "done") resetAll();
-    });
-
-    if (copyBtn) copyBtn.addEventListener("click", copyReminder);
-
-    if (reducedQuery && reducedQuery.addEventListener) {
-      reducedQuery.addEventListener("change", function () {
-        if (reducedQuery.matches && phase === "flying") finishFlightNow();
+        saveText(fileName, lines.join("\r\n") + "\r\n");
       });
     }
-    document.addEventListener("pointerdown", onDocPointerDownReset, true);
-    document.addEventListener("ledger:open", function () { resetAll(); });
-    document.addEventListener("ledger:close", function () { resetAll(); });
-    window.addEventListener("pagehide", function () { resetAll(); });
 
-    resetAll();
+    foot.hidden = false;
+    refresh();
+  });
+})();
+
+;
+(function (root) {
+  'use strict';
+
+  var HOSTS = ['https://www.nalog.gov.ru/', 'https://sfr.gov.ru/', 'https://www.consultant.ru/'];
+  var ID_RE = /^[a-z0-9-]{1,60}$/;
+  var DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+  var BAD_URL_RE = /[\s\x00-\x1f\x7f\\"'<>]/;
+
+  function pad(n, w) {
+    var s = String(n);
+    while (s.length < w) s = '0' + s;
+    return s;
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
+  function isLeap(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
   }
+
+  function daysInMonth(y, m) {
+    if (m === 2) return isLeap(y) ? 29 : 28;
+    return [31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+
+  function validDate(value) {
+    if (typeof value !== 'string') return null;
+    var m = DATE_RE.exec(value);
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1900 || y > 2999 || mo < 1 || mo > 12 || d < 1 || d > daysInMonth(y, mo)) return null;
+    return [y, mo, d];
+  }
+
+  function stampDate(parts) {
+    return pad(parts[0], 4) + pad(parts[1], 2) + pad(parts[2], 2);
+  }
+
+  function nextDay(parts) {
+    var y = parts[0], m = parts[1], d = parts[2] + 1;
+    if (d > daysInMonth(y, m)) {
+      d = 1;
+      m += 1;
+      if (m > 12) {
+        m = 1;
+        y += 1;
+      }
+    }
+    return [y, m, d];
+  }
+
+  function validUrl(value) {
+    if (typeof value !== 'string') return null;
+    var ok = false;
+    for (var i = 0; i < HOSTS.length; i++) {
+      if (value.indexOf(HOSTS[i]) === 0) ok = true;
+    }
+    if (!ok || BAD_URL_RE.test(value)) return null;
+    return value;
+  }
+
+  function escapeText(value) {
+    return value
+      .replace(/\r\n|\r/g, '\n')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  function utf8Len(str) {
+    var total = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) total += 1;
+      else if (c < 0x800) total += 2;
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var n = str.charCodeAt(i + 1);
+        if (n >= 0xdc00 && n <= 0xdfff) {
+          total += 4;
+          i += 1;
+        } else total += 3;
+      } else total += 3;
+    }
+    return total;
+  }
+
+  function fold(line) {
+    if (utf8Len(line) <= 75) return line;
+    var out = [], cur = '', bytes = 0;
+    for (var i = 0; i < line.length;) {
+      var cp = line.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      i += ch.length;
+      var n = utf8Len(ch);
+      if (bytes + n > 75) {
+        out.push(cur);
+        cur = ' ' + ch;
+        bytes = 1 + n;
+      } else {
+        cur += ch;
+        bytes += n;
+      }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    return stampDate([d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]) +
+      'T' + pad(d.getUTCHours(), 2) + pad(d.getUTCMinutes(), 2) + pad(d.getUTCSeconds(), 2) + 'Z';
+  }
+
+  function agendaFile(events) {
+    if (!Array.isArray(events) || events.length < 1 || events.length > 100) {
+      throw new Error('Нужен список дел от 1 до 100');
+    }
+    var seen = Object.create(null);
+    var stamp = nowStamp();
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Advice Work//Tax Calendar//RU',
+      'CALSCALE:GREGORIAN'
+    ];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (!ev || typeof ev !== 'object' || Array.isArray(ev)) throw new Error('Дело должно быть записью');
+      if (typeof ev.id !== 'string' || !ID_RE.test(ev.id)) throw new Error('Неверный идентификатор дела');
+      if (seen[ev.id]) throw new Error('Повтор идентификатора дела');
+      var date = validDate(ev.date);
+      if (!date) throw new Error('Неверная дата дела');
+      if (typeof ev.title !== 'string' || ev.title.trim().length === 0) throw new Error('Нужно название дела');
+      if (typeof ev.detail !== 'string') throw new Error('Нужно описание дела');
+      var url = validUrl(ev.url);
+      if (!url) throw new Error('Ссылка на источник не разрешена');
+      seen[ev.id] = true;
+      lines.push(
+        'BEGIN:VEVENT',
+        'UID:' + ev.id + '-' + date[0] + '@iconzrus.github.io',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + stampDate(date),
+        'DTEND;VALUE=DATE:' + stampDate(nextDay(date)),
+        'SUMMARY:' + escapeText(ev.title),
+        'DESCRIPTION:' + escapeText(ev.detail + '\n' + url),
+        'URL:' + url,
+        'TRANSP:TRANSPARENT',
+        'END:VEVENT'
+      );
+    }
+    lines.push('END:VCALENDAR');
+    var out = [];
+    for (var j = 0; j < lines.length; j++) out.push(fold(lines[j]));
+    return out.join('\r\n') + '\r\n';
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = agendaFile;
+  else if (root) root.agendaFile = agendaFile;
+})(typeof window !== 'undefined' ? window : null);
+
+;
+/* A local, shareable reference sheet. No external fonts, data uploads or services. */
+(function () {
+  "use strict";
+  const months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" ");
+  const dayLabel = iso => Number(iso.slice(8)) + " " + months[Number(iso.slice(5,7))-1];
+  const deep = "#073e39";
+  const green = "#006c60";
+
+  window.agendaPoster = async function(events, period, topic) {
+    const bg = getComputedStyle(document.querySelector(".scene__media--home")).backgroundImage;
+    const city = new Image();
+    const part = bg.match(/data:image\/webp;base64,[a-zA-Z0-9+/=]+/);
+    if (part) city.src = part[0];
+    await Promise.all([document.fonts.ready, part ? city.decode().catch(() => {}) : null]);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    const ctx = canvas.getContext("2d");
+    const font = (size,weight) => { ctx.font = weight + " " + size + 'px "Onest", Arial, sans-serif'; };
+    function type(text,x,y,size,weight=540,color=deep) {
+      font(size,weight);
+      ctx.fillStyle = color;
+      ctx.fillText(text,x,y);
+    }
+    function lines(text,width,size,weight) {
+      font(size,weight);
+      const result = [];
+      let line = "";
+      text.split(/\s+/).forEach(word => {
+        const extended = (line + " " + word).trim();
+        if (line && ctx.measureText(extended).width > width) {
+          result.push(line);
+          line = word;
+        } else line = extended;
+      });
+      if (line) result.push(line);
+      return result;
+    }
+    const detailed = events.length <= 3;
+    const rows = [];
+    let height = 0;
+    let date = "";
+    for (const ev of events) {
+      if (ev.date !== date) {
+        rows.push({stamp:dayLabel(ev.date)});
+        height += 92;
+        date = ev.date;
+      }
+      const titles = lines(ev.title,884,34,570);
+      const comments = detailed ? lines(ev.detail,874,27,430) : [];
+      rows.push({titles,comments});
+      height += 32 + titles.length*44 + (comments.length ? 10 + comments.length*36 : 0);
+    }
+    const top = 444;
+    canvas.height = Math.max(1050,top + height + 201);
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#fffdf6";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#e4fbef";
+    ctx.fillRect(0,0,1080,346);
+    if (city.naturalWidth) {
+      const width = 1010;
+      ctx.drawImage(city,70,346 - width*city.height/city.width,width,width*city.height/city.width);
+      const fade = ctx.createLinearGradient(0,0,626,0);
+      fade.addColorStop(0,"#e7fcf1");
+      fade.addColorStop(.55,"#e7fcf1");
+      fade.addColorStop(1,"#e7fcf100");
+      ctx.fillStyle = fade;
+      ctx.fillRect(0,0,626,346);
+    }
+    const logo = document.querySelector(".brand__mark");
+    if (logo) {
+      ctx.save();
+      ctx.translate(55,45);
+      ctx.scale(1.04,1.04);
+      logo.querySelectorAll("path").forEach(node => {
+        ctx.fillStyle=node.getAttribute("fill");
+        ctx.fill(new Path2D(node.getAttribute("d")));
+      });
+      ctx.restore();
+    }
+    type("Ай Эдвайс",110,79,35,680);
+    type("Календарь бухгалтера",56,164,31,500,green);
+    const titleSize = period.length > 8 ? 69 : 79;
+    type(period,51,249,titleSize,670);
+    type("2027",56,312,48,560,green);
+    ctx.fillStyle = deep;
+    ctx.fillRect(0,346,1080,86);
+    type(topic === "Все темы" ? "Подборка сроков для ИП и компаний" : topic,56,401,32,560,"#fff6de");
+    let y=top;
+    for (const r of rows) {
+      if (r.stamp) {
+        ctx.fillStyle="#ffb83d";
+        ctx.beginPath();
+        ctx.roundRect(56,y+22,230,60,30);
+        ctx.fill();
+        type(r.stamp,80,y+63,32,650);
+        y+=92;
+      } else {
+        ctx.strokeStyle="#86a99b";
+        ctx.lineWidth=2.7;
+        ctx.beginPath();
+        ctx.roundRect(62,y+21,32,32,6);
+        ctx.stroke();
+        y+=48;
+        for (const title of r.titles) { type(title,121,y,34,570); y+=44; }
+        if (r.comments.length) {
+          for (const comment of r.comments) { type(comment,121,y,27,430,"#3a5b57"); y+=36; }
+          y+=10;
+        }
+        y-=16;
+        ctx.fillStyle="#d4e2d9";
+        ctx.fillRect(57,y,966,2);
+      }
+    }
+    const foot = canvas.height - 146;
+    ctx.fillStyle = "#e1f2e8";
+    ctx.fillRect(0,foot,1080,146);
+    type("Здесь часть сроков. Проверьте свои обязанности в ФНС.",55,foot+50,28,530);
+    type("nalog.gov.ru   ·   sfr.gov.ru",55,foot+105,26,515,green);
+    type("Ай Эдвайс   ·   +7 (499) 195-99-42",588,foot+105,26,580,green);
+    const image = new Image();
+    image.alt = "Сроки на " + period.toLowerCase() + " 2027. " + topic + ". " +
+      events.map(e => dayLabel(e.date) + " " + e.title).join(". ");
+    image.src = canvas.toDataURL("image/png");
+    await image.decode();
+    return image;
+  };
+})();
+
+;
+(function () {
+  "use strict";
+  const root = document.getElementById("calendar");
+  if (!root) return;
+  const tasks = [{"id":"injury-dec-2026","date":"2027-01-15","title":"Взносы на травматизм за декабрь","detail":"Работодатели перечисляют взносы за декабрь 2026 года в Социальный фонд по прежним правилам.","url":"https://sfr.gov.ru/branches/spb/news~2026/12/24/287809","tags":["staff"]},{"id":"efs1-sec2-2026","date":"2027-01-25","title":"Сдать раздел 2 ЕФС-1 за 2026 год","detail":"Работодатели сдают раздел 2 формы ЕФС-1 за 2026 год в Социальный фонд.","url":"https://sfr.gov.ru/branches/spb/news~2026/12/24/287809","tags":["staff"]},{"id":"rsv-2026","date":"2027-01-25","title":"Сдать РСВ за 2026 год","detail":"Работодатели сдают в ФНС расчёт по страховым взносам за 2026 год.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-dec-q4-2026","date":"2027-01-25","title":"Сдать декларацию по НДС за IV квартал 2026","detail":"Плательщики НДС сдают декларацию за IV квартал 2026 года в налоговую.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"staff-dues-2027-01-28","date":"2027-01-28","title":"Взносы за работников за декабрь 2026","detail":"Работодатели перечисляют взносы за декабрь 2026 года только по единому тарифу, без травматизма. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q4-2026-1","date":"2027-01-28","title":"Уплатить первую треть НДС за IV квартал 2026","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите первую треть налога за IV квартал 2026 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"ndfl6-2026","date":"2027-02-25","title":"Сдать 6-НДФЛ за 2026 год","detail":"Налоговые агенты сдают в ФНС расчёт по НДФЛ за 2026 год.","url":"https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/ndfl_people/","tags":["staff"]},{"id":"staff-dues-2027-03-01","date":"2027-03-01","title":"Взносы за работников за январь 2027","detail":"Работодатели перечисляют взносы за январь 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q4-2026-2","date":"2027-03-01","title":"Уплатить вторую треть НДС за IV квартал 2026","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите вторую треть налога за IV квартал 2026 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-dec-ooo-2026","date":"2027-03-25","title":"Сдать декларацию по УСН за 2026 год (ООО)","detail":"Срок для организаций на УСН. Декларацию за 2026 год подают в налоговую по месту регистрации.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ooo"]},{"id":"staff-dues-2027-03-29","date":"2027-03-29","title":"Взносы за работников за февраль 2027","detail":"Работодатели перечисляют взносы за февраль 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q4-2026-3","date":"2027-03-29","title":"Уплатить последнюю треть НДС за IV квартал 2026","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите последнюю треть налога за IV квартал 2026 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-tax-ooo-2026","date":"2027-03-29","title":"Доплатить налог по УСН за 2026 год (ООО)","detail":"Организации на УСН перечисляют налог за 2026 год, если по итогам года есть сумма к доплате.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ooo"]},{"id":"rsv-q1-2027","date":"2027-04-26","title":"Сдать РСВ за I квартал 2027","detail":"Работодатели сдают в ФНС расчёт по страховым взносам за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"ndfl6-q1-2027","date":"2027-04-26","title":"Сдать 6-НДФЛ за I квартал 2027","detail":"Налоговые агенты сдают в ФНС расчёт по НДФЛ за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/ndfl_people/","tags":["staff"]},{"id":"vat-dec-q1-2027","date":"2027-04-26","title":"Сдать декларацию по НДС за I квартал 2027","detail":"Плательщики НДС сдают декларацию за I квартал 2027 года в налоговую.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-dec-ip-2026","date":"2027-04-26","title":"Сдать декларацию по УСН за 2026 год (ИП)","detail":"Индивидуальные предприниматели на УСН сдают декларацию за 2026 год в налоговую.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip"]},{"id":"usn-adv-notice-q1-2027","date":"2027-04-26","title":"Сообщить в ФНС об авансе по УСН за I квартал 2027","detail":"Организации и ИП на УСН подают уведомление о ненулевом авансе за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-04-28","date":"2027-04-28","title":"Взносы за работников за март 2027","detail":"Работодатели перечисляют взносы за март 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q1-2027-1","date":"2027-04-28","title":"Уплатить первую треть НДС за I квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите первую треть налога за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-tax-ip-2026","date":"2027-04-28","title":"Доплатить налог по УСН за 2026 год (ИП)","detail":"Индивидуальные предприниматели на УСН перечисляют налог за 2026 год, если есть сумма к доплате.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip"]},{"id":"usn-adv-pay-q1-2027","date":"2027-04-28","title":"Перечислить аванс по УСН за I квартал 2027","detail":"Организации и ИП на УСН перечисляют аванс за I квартал 2027 года, если он начислен.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-05-28","date":"2027-05-28","title":"Взносы за работников за апрель 2027","detail":"Работодатели перечисляют взносы за апрель 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q1-2027-2","date":"2027-05-28","title":"Уплатить вторую треть НДС за I квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите вторую треть налога за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"staff-dues-2027-06-28","date":"2027-06-28","title":"Взносы за работников за май 2027","detail":"Работодатели перечисляют взносы за май 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q1-2027-3","date":"2027-06-28","title":"Уплатить последнюю треть НДС за I квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите последнюю треть налога за I квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"ip-add-1pct-2026","date":"2027-07-01","title":"Уплатить взнос ИП 1% с превышения 300 тыс. за 2026","detail":"Индивидуальные предприниматели перечисляют дополнительный взнос 1% с превышения 300 тыс. руб. по итогам 2026 года при наличии обязанности.","url":"https://www.nalog.gov.ru/rn77/ip/in_premip/","tags":["ip"]},{"id":"rsv-h1-2027","date":"2027-07-26","title":"Сдать РСВ за полугодие 2027","detail":"Работодатели сдают в ФНС расчёт по страховым взносам за полугодие 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"ndfl6-h1-2027","date":"2027-07-26","title":"Сдать 6-НДФЛ за полугодие 2027","detail":"Налоговые агенты сдают в ФНС расчёт по НДФЛ за полугодие 2027 года.","url":"https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/ndfl_people/","tags":["staff"]},{"id":"vat-dec-q2-2027","date":"2027-07-26","title":"Сдать декларацию по НДС за II квартал 2027","detail":"Плательщики НДС сдают декларацию за II квартал 2027 года в налоговую.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-adv-notice-h1-2027","date":"2027-07-26","title":"Сообщить в ФНС об авансе по УСН за полугодие 2027","detail":"Организации и ИП на УСН подают уведомление о ненулевом авансе за полугодие 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-07-28","date":"2027-07-28","title":"Взносы за работников за июнь 2027","detail":"Работодатели перечисляют взносы за июнь 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q2-2027-1","date":"2027-07-28","title":"Уплатить первую треть НДС за II квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите первую треть налога за II квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-adv-pay-h1-2027","date":"2027-07-28","title":"Перечислить аванс по УСН за полугодие 2027","detail":"Организации и ИП на УСН перечисляют аванс за полугодие 2027 года, если он начислен.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-08-30","date":"2027-08-30","title":"Взносы за работников за июль 2027","detail":"Работодатели перечисляют взносы за июль 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q2-2027-2","date":"2027-08-30","title":"Уплатить вторую треть НДС за II квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите вторую треть налога за II квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"staff-dues-2027-09-28","date":"2027-09-28","title":"Взносы за работников за август 2027","detail":"Работодатели перечисляют взносы за август 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q2-2027-3","date":"2027-09-28","title":"Уплатить последнюю треть НДС за II квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите последнюю треть налога за II квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"rsv-9m-2027","date":"2027-10-25","title":"Сдать РСВ за 9 месяцев 2027","detail":"Работодатели сдают в ФНС расчёт по страховым взносам за 9 месяцев 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"ndfl6-9m-2027","date":"2027-10-25","title":"Сдать 6-НДФЛ за 9 месяцев 2027","detail":"Налоговые агенты сдают в ФНС расчёт по НДФЛ за 9 месяцев 2027 года.","url":"https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/ndfl_people/","tags":["staff"]},{"id":"vat-dec-q3-2027","date":"2027-10-25","title":"Сдать декларацию по НДС за III квартал 2027","detail":"Плательщики НДС сдают декларацию за III квартал 2027 года в налоговую.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-adv-notice-9m-2027","date":"2027-10-25","title":"Сообщить в ФНС об авансе по УСН за 9 месяцев 2027","detail":"Организации и ИП на УСН подают уведомление о ненулевом авансе за 9 месяцев 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-10-28","date":"2027-10-28","title":"Взносы за работников за сентябрь 2027","detail":"Работодатели перечисляют взносы за сентябрь 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q3-2027-1","date":"2027-10-28","title":"Уплатить первую треть НДС за III квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите первую треть налога за III квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"usn-adv-pay-9m-2027","date":"2027-10-28","title":"Перечислить аванс по УСН за 9 месяцев 2027","detail":"Организации и ИП на УСН перечисляют аванс за 9 месяцев 2027 года, если он начислен.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","tags":["ip","ooo"]},{"id":"staff-dues-2027-11-29","date":"2027-11-29","title":"Взносы за работников за октябрь 2027","detail":"Работодатели перечисляют взносы за октябрь 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q3-2027-2","date":"2027-11-29","title":"Уплатить вторую треть НДС за III квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите вторую треть налога за III квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"staff-dues-2027-12-28","date":"2027-12-28","title":"Взносы за работников за ноябрь 2027","detail":"Работодатели перечисляют взносы за ноябрь 2027 года, включая травматизм. Взносы входят в ЕНП.","url":"https://www.nalog.gov.ru/rn77/taxation/insprem/","tags":["staff"]},{"id":"vat-pay-q3-2027-3","date":"2027-12-28","title":"Уплатить последнюю треть НДС за III квартал 2027","detail":"Срок для тех, кто перечисляет НДС равными долями. Внесите последнюю треть налога за III квартал 2027 года.","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/nds/","tags":["vat"]},{"id":"ip-fixed-2027","date":"2027-12-28","title":"Уплатить фиксированные взносы ИП за 2027 год","detail":"Индивидуальные предприниматели перечисляют фиксированные страховые взносы за себя за 2027 год, если нет освобождения.","url":"https://www.nalog.gov.ru/rn77/ip/in_premip/","tags":["ip"]}];
+  const $ = selector => root.querySelector(selector);
+  const all = selector => Array.from(root.querySelectorAll(selector));
+  const compact = $("[data-agenda-compact]");
+  const desk = $("#agenda-desk");
+  const days = $(".almanac__days");
+  const items = $(".listbook__items");
+  const select = $("[data-month-select]");
+  const sheet = $(".tearoff__leaf");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const monthNames = "Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь".split(" ");
+  const monthGenitive = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" ");
+  const weekdays = "воскресенье понедельник вторник среда четверг пятница суббота".split(" ");
+  const labels = {
+    all: "Подборка на 2027 год. Здесь только часть сроков. Проверьте, какие относятся к вашему бизнесу.",
+    ip: "В этой подборке только УСН и взносы ИП за себя. Если у вас есть сотрудники или вы платите НДС, посмотрите и эти темы.",
+    ooo: "Здесь только сроки по УСН для организаций. Взносы, расчёты по сотрудникам и НДС собраны отдельно.",
+    staff: "В подборке взносы за сотрудников, РСВ, 6-НДФЛ и раздел 2 ЕФС-1 за 2026 год. Проверьте остальные сроки в ФНС.",
+    vat: "Для плательщиков НДС, которые перечисляют налог равными долями. Для импорта и особых случаев сроки могут отличаться."
+  };
+  const blank = () => document.createDocumentFragment();
+  function element(name, text) {
+    const el = document.createElement(name);
+    if (text) el.textContent = text;
+    return el;
+  }
+  function dateInMoscow() {
+    const local = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"});
+    return local.format(new Date());
+  }
+  const monthOf = iso => Number(iso.slice(5,7)) - 1;
+  const dateName = iso => Number(iso.slice(8)) + " " + monthGenitive[monthOf(iso)];
+  const num = n => String(n).padStart(2,"0");
+  const daysISO = Array.from(new Set(tasks.map(t => t.date)));
+  function nearest() {
+    return daysISO.findIndex(s => s >= today);
+  }
+  let today = dateInMoscow();
+  let index = nearest();
+  const topics = new Set();
+  const topic = () => Array.from(topics).sort().join("-") || "all";
+  const includesTopic = t => !topics.size || t.tags.some(tag => topics.has(tag));
+  let month = index < 0 ? 0 : monthOf(daysISO[index]);
+  let picked = "";
+  let view = [];
+  let byTopic = [];
+  let changed = false;
+  let focusBeforeOpen = null;
+  const isPast = () => today > daysISO[daysISO.length-1];
+  const topicLabel = () => all('[data-topic][aria-pressed="true"]').map(b => b.textContent).join(" · ");
+  const yearLabel = "2027";
+  function plural(n) {
+    if (n % 100 >= 11 && n % 100 <= 14) return n + " дел";
+    return n + (n % 10 === 1 ? " дело" : [2,3,4].includes(n % 10) ? " дела" : " дел");
+  }
+  function animatePage(layer, backwards) {
+    if (reduce.matches || !layer.animate) return;
+    layer.getAnimations().forEach(a => a.cancel());
+    layer.animate([
+      { transform: "perspective(640px) rotateX(" + (backwards ? -54 : 54) + "deg)", opacity: 0.48 },
+      { transform: "perspective(640px) rotateX(-3deg)", offset:0.75, opacity:1 },
+      { transform: "perspective(640px) rotateX(0deg)" }
+    ], { duration:330, easing:"cubic-bezier(.17,.72,.32,1)" });
+  }
+  function headline(dir) {
+    const archive = index === -1;
+    const iso = daysISO[index];
+    const onDay = tasks.filter(t => t.date === iso);
+    const lead = onDay[0];
+    $(".agenda__pager").hidden = archive;
+    $("[data-slip-month]").textContent = archive ? "Архив" : monthNames[monthOf(iso)];
+    sheet.classList.toggle("is-archive",archive);
+    $("[data-slip-day]").textContent = archive ? "2027" : Number(iso.slice(8));
+    $("[data-slip-weekday]").textContent = archive ? "год" : weekdays[new Date(iso).getUTCDay()];
+    $("[data-slip-date]").textContent = archive ? "" : dateName(iso) + ". ";
+    $("[data-slip-title]").textContent = archive ? "Сроки за 2027 год" : lead.title;
+    $("[data-slip-description]").textContent = archive ? "Откройте архив или перейдите в календарь ФНС за новыми датами." :
+      (onDay.length > 1 ? "В этот день " + plural(onDay.length) + ". Нажмите на дату, чтобы посмотреть их все." : lead.detail);
+    all("[data-slip-shift]").forEach(btn => {
+      const next = index + Number(btn.dataset.slipShift);
+      btn.disabled = next < 0 || next >= daysISO.length;
+    });
+    if (dir) animatePage(sheet, dir < 0);
+  }
+  all("[data-slip-shift]").forEach(btn => btn.addEventListener("click", () => {
+    const dir = Number(btn.dataset.slipShift);
+    if (!daysISO[index+dir]) return;
+    index += dir;
+    changed = index !== nearest();
+    headline(dir);
+  }));
+  monthNames.forEach((name,i) => select.add(new Option(name + " 2027",String(i))));
+  function paper(inMonth) {
+    const dates = new Set(inMonth.map(t => t.date));
+    const count = new Date(Date.UTC(2027,month+1,0)).getUTCDate();
+    const start = (new Date(Date.UTC(2027,month,1)).getUTCDay()+6)%7;
+    const cells = blank();
+    for (let i=1;i<=count;i++) {
+      const iso = yearLabel + "-" + num(month+1) + "-" + num(i);
+      const active = dates.has(iso);
+      const cell = element(active ? "button" : "span",String(i));
+      if (active) {
+        cell.type = "button";
+        cell.dataset.day = iso;
+        cell.setAttribute("aria-label",dateName(iso) + ", " + plural(inMonth.filter(t => t.date === iso).length));
+        cell.setAttribute("aria-pressed",String(iso === picked));
+      } else {
+        cell.setAttribute("aria-hidden","true");
+      }
+      if (i === 1) cell.style.gridColumnStart = String(start+1);
+      if (iso === today) cell.setAttribute("aria-current","date");
+      cells.append(cell);
+    }
+    days.replaceChildren(cells);
+    select.value = String(month);
+    $("[data-whole-month]").hidden = !picked;
+    all("[data-month-shift]").forEach(btn => { btn.disabled = !monthNames[month + Number(btn.dataset.monthShift)]; });
+  }
+  function row(task) {
+    const li = element("li");
+    const details = element("details");
+    const summary = element("summary");
+    const stamp = element("time",dateName(task.date));
+    stamp.dateTime = task.date;
+    const heading = element("span",task.title);
+    const body = element("div");
+    const note = element("p",task.detail);
+    const url = element("a",task.url.startsWith("https://sfr.gov.ru/") ? "Социальный фонд ↗" : "ФНС России ↗");
+    url.href = task.url;
+    url.target = "_blank";
+    url.rel = "noopener noreferrer";
+    summary.append(stamp,heading);
+    body.append(note,url);
+    details.append(summary,body);
+    li.append(details);
+    return li;
+  }
+  function available(targetMonth) {
+    const months = byTopic.map(task => monthOf(task.date));
+    return months.find(n => n >= targetMonth) ?? months[months.length-1];
+  }
+  function paint() {
+    byTopic = tasks.filter(includesTopic);
+    const data = byTopic.filter(t => monthOf(t.date) === month);
+    view = picked ? data.filter(t => t.date === picked) : data;
+    paper(data);
+    const description = picked ? dateName(picked) : monthNames[month];
+    $("[data-plan-title]").textContent = picked ? "На " + description : "Дела на " + description.toLowerCase();
+    $("[data-plan-count]").textContent = plural(view.length);
+    $("[data-plan-status]").textContent = topicLabel() + ". " + description + ". " + plural(view.length);
+    items.replaceChildren(...view.map(row));
+    $("[data-plan-empty]").hidden = Boolean(view.length);
+    $("[data-plan-jump]").textContent = "Посмотреть сроки за " + monthNames[available(month)].toLowerCase() + " →";
+    $('.listbook__export').hidden = !view.length;
+    $("[data-export-hint]").hidden = !view.length;
+    $("[data-export-status]").textContent = "";
+    $('[data-export="year"]').textContent = "За весь год (" + byTopic.length + ")";
+    $("[data-poster] span").textContent = picked ? "Памятка на день" : "Памятка на месяц";
+    $('[data-export="view"] span').textContent = picked ? "Скачать на " + description : "Скачать за " + description.toLowerCase();
+    $("[data-desk-scope]").textContent = isPast() ? "Архив 2027 года. Актуальные даты смотрите в календаре ФНС." : labels[topic()] || labels.all;
+  }
+  function changeMonth(n) {
+    if (!monthNames[n] || n === month) return;
+    const backwards = month > n;
+    month = n;
+    picked = "";
+    paint();
+    animatePage($(".almanac__paper"),backwards);
+  }
+  select.addEventListener("change",() => changeMonth(Number(select.value)));
+  all("[data-month-shift]").forEach(btn => btn.addEventListener("click",() => {
+    changeMonth(month+Number(btn.dataset.monthShift));
+    if (btn.disabled) select.focus({preventScroll:true});
+  }));
+  all("[data-topic]").forEach(btn => btn.addEventListener("click",() => {
+    const prev = month;
+    const tag = btn.dataset.topic;
+    if (tag === "all") topics.clear();
+    else if (topics.has(tag)) topics.delete(tag);
+    else topics.add(tag);
+    if (topics.size === 4) topics.clear();
+    all("[data-topic]").forEach(other => {
+      const on = !topics.size ? other.dataset.topic === "all" : topics.has(other.dataset.topic);
+      other.setAttribute("aria-pressed",String(on));
+    });
+    picked = "";
+    byTopic = tasks.filter(includesTopic);
+    month = available(month);
+    paint();
+    if (month !== prev) animatePage($(".almanac__paper"),prev>month);
+  }));
+  $("[data-plan-jump]").addEventListener("click",() => {
+    changeMonth(available(month));
+    select.focus({preventScroll:true});
+  });
+  function setDay(iso) {
+    const returning = picked === iso;
+    picked = returning ? "" : iso;
+    paint();
+    const control = $('[data-day="' + iso + '"]');
+    if (control) control.focus({preventScroll:true});
+  }
+  days.addEventListener("click",e => {
+    const button = e.target.closest("[data-day]");
+    if (button) setDay(button.dataset.day);
+  });
+  $("[data-whole-month]").addEventListener("click",() => setDay(picked));
+  all("[data-export]").forEach(button => button.addEventListener("click",() => {
+    const status = $("[data-export-status]");
+    try {
+      const year = button.dataset.export === "year";
+      const chosen = year ? byTopic : view;
+      const range = year ? yearLabel : (picked || yearLabel + "-" + num(month+1));
+      const anchor = element("a");
+      const file = new Blob([window.agendaFile(chosen)], { type:"text/calendar;charset=utf-8" });
+      anchor.href = URL.createObjectURL(file);
+      anchor.download = "ai-advice-" + topic() + "-" + range + ".ics";
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(anchor.href),60000);
+      status.textContent = "В файле " + plural(chosen.length) + ". Импортируйте его один раз, чтобы избежать повторов.";
+    } catch {
+      status.textContent = "Не удалось создать файл. Откройте нужную строку и проверьте срок на сайте источника.";
+    }
+  }));
+  const poster = $(".plan-dialog");
+  const preview = $(".plan-dialog__preview");
+  const fileLink = $("[data-poster-file]");
+  const posterButton = $("[data-poster]");
+  posterButton.addEventListener("click",async () => {
+    if (posterButton.getAttribute("aria-busy")) return;
+    posterButton.setAttribute("aria-busy","true");
+    const shown = view;
+    const title = picked ? dateName(picked) : monthNames[month];
+    const file = "ai-advice-" + topic() + "-" + (picked || yearLabel + "-" + num(month+1)) + ".png";
+    try {
+      const image = await window.agendaPoster(shown,title,topicLabel());
+      if (view !== shown || desk.hidden || !root.offsetWidth) return;
+      preview.replaceChildren(image);
+      fileLink.href = image.src;
+      fileLink.download = file;
+      poster.showModal();
+    } catch {
+      $("[data-export-status]").textContent = "Не удалось создать картинку. Скачайте даты в календарь.";
+    } finally {
+      posterButton.removeAttribute("aria-busy");
+    }
+  });
+  $("[data-close-poster]").addEventListener("click",() => poster.close());
+  poster.addEventListener("click",e => { if (e.target === poster) poster.close(); });
+  poster.addEventListener("close",() => {
+    preview.replaceChildren();
+    fileLink.removeAttribute("href");
+  });
+  function show(open) {
+    compact.hidden = open;
+    desk.hidden = !open;
+    all('[aria-controls="agenda-desk"]').forEach(a=>a.setAttribute("aria-expanded",String(open)));
+  }
+  function closeDesk() {
+    if (!desk.hidden) {
+      show(false);
+      if (location.hash === "#calendar") {
+        try { history.replaceState(null,"",location.href.split("#")[0]); } catch { /* A file opened locally may restrict history. */ }
+      }
+      document.dispatchEvent(new CustomEvent("calendar:closed"));
+      (focusBeforeOpen || $(".agenda__intro")).focus({preventScroll:true});
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  }
+  document.addEventListener("calendar:leave",() => {
+    if (!desk.hidden) {
+      if (poster.open) poster.close();
+      show(false);
+    }
+  });
+  document.addEventListener("calendar:open",event => {
+    const trigger = event.detail;
+    if (!desk.hidden && !(trigger && trigger.dataset.topics !== undefined)) return;
+    focusBeforeOpen = trigger && compact.contains(trigger) ? trigger : null;
+    const fromQuote = trigger && trigger.dataset.topics !== undefined;
+    const opening = daysISO[fromQuote ? nearest() : index];
+    month = opening ? monthOf(opening) : 0;
+    picked = changed && opening && focusBeforeOpen === $(".agenda__intro") ? opening : "";
+    topics.clear();
+    if (fromQuote && trigger.dataset.topics) {
+      trigger.dataset.topics.split(" ").forEach(tag => topics.add(tag));
+      byTopic = tasks.filter(includesTopic);
+      month = available(month);
+    }
+    all("[data-topic]").forEach(btn => {
+      const on = topics.size ? topics.has(btn.dataset.topic) : btn.dataset.topic === "all";
+      btn.setAttribute("aria-pressed",String(on));
+    });
+    show(true);
+    paint();
+  });
+  $(".desk__close").addEventListener("click",closeDesk);
+  root.addEventListener("keydown",e => {
+    if (e.key === "Escape" && !poster.open && e.target !== select && !desk.hidden && !e.defaultPrevented) {
+      e.preventDefault();
+      closeDesk();
+    }
+  });
+  function resetTime() {
+    const now = dateInMoscow();
+    if (today === now) return;
+    today = now;
+    index = nearest();
+    changed = false;
+    headline();
+    if (!desk.hidden) paint();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) resetTime(); });
+  window.addEventListener("pageshow",resetTime);
+  setInterval(resetTime,60000);
+  show(false);
+  headline();
 })();
 
 ;
@@ -7606,10 +7226,6 @@ const agencyRates = {
   var section = document.getElementById('bulletin');
   if (!section) return;
 
-  var calDate = section.querySelector('[data-cal-date]');
-  var calDay = section.querySelector('[data-cal-day]');
-  var calMonth = section.querySelector('[data-cal-month]');
-  var calWeekday = section.querySelector('[data-cal-weekday]');
   var stamp = section.querySelector('[data-bulletin-stamp]');
   var stampDate = section.querySelector('[data-bulletin-date]');
   var empty = section.querySelector('[data-bulletin-empty]');
@@ -7634,8 +7250,6 @@ const agencyRates = {
       second: '2-digit',
       hourCycle: 'h23'
     });
-    var monthFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, month: 'long' });
-    var weekdayFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, weekday: 'long' });
     var labelFmt = new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 
     function moscowParts(date) {
@@ -7661,28 +7275,23 @@ const agencyRates = {
     var items = list ? Array.prototype.slice.call(list.querySelectorAll('.bulletin-item')) : [];
     var timer = 0;
 
-    // Mark only today's date. Deadlines belong to the linked FNS calendar.
-    var monthGrid = section.querySelector('.cal__month-grid');
-    function renderMonth(p, key) {
-      if (!monthGrid || monthGrid.dataset.date === key) return;
-      var first = new Date(Date.UTC(+p.year, +p.month - 1, 1));
-      var length = new Date(Date.UTC(+p.year, +p.month, 0)).getUTCDate();
-      var offset = (first.getUTCDay() + 6) % 7;
-      var grid = document.createDocumentFragment();
-      ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function (day) {
-        var el = document.createElement('b');
-        el.textContent = day;
-        grid.appendChild(el);
+    // Newest first. Ties and invalid dates keep their original order.
+    items = items
+      .map(function (item, index) { return { item: item, index: index }; })
+      .sort(function (a, b) {
+        var da = isoToDay(a.item.getAttribute('data-date'));
+        var db = isoToDay(b.item.getAttribute('data-date'));
+        if (da === null && db === null) return a.index - b.index;
+        if (da === null) return 1;
+        if (db === null) return -1;
+        if (da === db) return a.index - b.index;
+        return db - da;
+      })
+      .map(function (entry) { return entry.item; });
+    if (list) {
+      items.forEach(function (item) {
+        if (item.parentNode !== list) list.appendChild(item);
       });
-      for (var i = 1; i <= length; i++) {
-        var cell = document.createElement('span');
-        if (i === 1) cell.style.gridColumnStart = String(offset + 1);
-        if (i === +p.day) cell.className = 'cal__today';
-        cell.textContent = String(i);
-        grid.appendChild(cell);
-      }
-      monthGrid.replaceChildren(grid);
-      monthGrid.dataset.date = key;
     }
 
     function update() {
@@ -7690,14 +7299,6 @@ const agencyRates = {
       var p = moscowParts(now);
       var todayIso = p.year + '-' + p.month + '-' + p.day;
       var todayIndex = isoToDay(todayIso);
-
-      if (calDay && calMonth && calWeekday) {
-        calDay.textContent = String(parseInt(p.day, 10));
-        calWeekday.textContent = weekdayFmt.format(now);
-        calMonth.textContent = monthFmt.format(now) + ' ' + p.year;
-      }
-      if (calDate) calDate.hidden = false;
-      renderMonth(p, todayIso);
 
       var shown = 0;
       var latest = '';
@@ -7778,8 +7379,8 @@ const agencyRates = {
     "#prices-once": "Цены | Ай Эдвайс",
     "#prices-it": "Цены | Ай Эдвайс",
     "#start": "Начать работу | Ай Эдвайс",
-    "#reconcile": "Сверка оплат | Ай Эдвайс",
-    "#bulletin": "Бухгалтеру | Ай Эдвайс",
+    "#calendar": "Календарь бухгалтера 2027 | Ай Эдвайс",
+    "#bulletin": "Новости для бизнеса | Ай Эдвайс",
     "#about": "Об агентстве | Ай Эдвайс",
     "#contacts": "Контакты | Ай Эдвайс"
   };
@@ -7791,10 +7392,10 @@ const agencyRates = {
     "#it": "#it",
     "#demo": "#it",
     "#about": "#about",
-    "#bulletin": "#bulletin",
+    "#calendar": "#calendar",
     "#contacts": "#contacts"
   };
-  var SECTION_IDS = ["services", "demo", "prices", "start", "bulletin", "about", "contacts"];
+  var SECTION_IDS = ["services", "demo", "prices", "start", "calendar", "bulletin", "about", "contacts"];
   var SECTION_FOR = {
     "#prices": "prices",
     "#prices-once": "prices",
@@ -7924,25 +7525,16 @@ const agencyRates = {
     return document.getElementById(id);
   }
 
-  var hero = document.querySelector(".hero");
-  var ledger = document.getElementById("reconcile");
-  function handleRoute(user, initial) {
+  function handleRoute(user, initial, trigger) {
     var hash = location.hash;
     var view = viewFor(hash);
     setTitle(hash);
     setNav(hash);
-    var openLedger = hash === "#reconcile";
-    if (ledger && hero && ledger.hidden === openLedger) {
-      ledger.hidden = !openLedger;
-      hero.hidden = openLedger;
-      document.dispatchEvent(new CustomEvent(openLedger ? "ledger:open" : "ledger:close"));
-    }
     setContent(view);
-    if (openLedger) {
-      snap("home");
-      ledger.scrollIntoView({ block: "start", behavior: "instant" });
-      if (user) focusElement(document.getElementById("match-title"));
-      return;
+    if (hash === "#calendar" && typeof CustomEvent === "function") {
+      document.dispatchEvent(new CustomEvent("calendar:open", { detail: trigger || null }));
+    } else if (typeof CustomEvent === "function") {
+      document.dispatchEvent(new CustomEvent("calendar:leave"));
     }
     var priceDetail = PRICE_DETAIL[hash];
     if (priceDetail && typeof CustomEvent === "function") {
@@ -7983,7 +7575,7 @@ const agencyRates = {
     }
   }
 
-  function runFromClick(href) {
+  function runFromClick(href, trigger) {
     if (location.hash !== href) {
       try {
         history.pushState(null, "", href);
@@ -7992,7 +7584,7 @@ const agencyRates = {
         return;
       }
     }
-    handleRoute(true, false);
+    handleRoute(true, false, trigger);
   }
 
   document.addEventListener("click", function (e) {
@@ -8004,14 +7596,12 @@ const agencyRates = {
     if (!href || href === "#") return;
     e.preventDefault();
     if (href === "#prices" && (current === "it" || pending === "it")) href = "#prices-it";
-    runFromClick(href);
+    runFromClick(href, link);
   });
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || event.defaultPrevented || !ledger || ledger.hidden) return;
-    if (document.querySelector("dialog[open]")) return;
-    event.preventDefault();
-    runFromClick("#home");
+  document.addEventListener("calendar:closed", function () {
+    setTitle(location.hash);
+    setNav(location.hash);
   });
 
   window.addEventListener("hashchange", function () {
