@@ -701,122 +701,20 @@ img, svg { display: block; }
 .contact-dialog__close svg { width: 20px; height: 20px; }
 .contact-dialog__close:hover { background: var(--green); color: var(--white); }
 
-.contact-example {
-  color: var(--green);
-  font-size: 15px;
+.call-summary {
+  margin: 20px 0 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #e4f5ef;
+  font-size: 17px;
+  line-height: 1.45;
   font-weight: 600;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  text-underline-offset: .24em;
-  cursor: pointer;
-  flex: none;
+  overflow-wrap: anywhere;
 }
-.contact-dialog__note {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-  margin: 10px 0 18px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--paper-cream);
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.35;
-}
-
-.contact-dialog__note span { flex: 1 0 190px; }
-.contact-form .field { margin-bottom: 14px; }
-.contact-form .btn[type="submit"] { width: 100%; }
-
-.field__label {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 6px;
-  font-size: 15px;
-  font-weight: 530;
-  color: var(--ink);
-}
-
-.field__opt, .field__req {
-  font-size: 13px;
-  font-weight: 430;
-  color: var(--second);
-}
-
-.field__control {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1.5px solid rgba(53, 87, 89, 0.35);
-  border-radius: 12px;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.35;
-}
-
-.field__control--area { min-height: 96px; resize: vertical; }
-.field__control::placeholder { color: rgba(53, 87, 89, 0.6); }
-.field__control:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--green); }
-.field__control[aria-invalid="true"] { border-color: #B3261E; }
-
-.field__hint {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: var(--second);
-}
-
-.field__count { text-align: right; }
-
-.field__error {
-  margin: 5px 0 0;
-  font-size: 14px;
-  font-weight: 470;
-  color: #B3261E;
-}
-
-.field__subject {
-  margin: -6px 0 14px;
-  font-size: 14px;
-  color: var(--second);
-}
-
-.contact-dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-  margin-top: 20px;
-}
-
-.contact-dialog__actions .btn { height: 52px; padding: 0 22px; font-size: 16px; }
-
-.contact-preview { outline: none; }
-.contact-preview__notice {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--paper-mint);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 530;
-}
-
-.contact-preview__list { margin: 0; }
-.contact-preview__row { padding: 10px 0; border-bottom: 1px solid rgba(53, 87, 89, 0.18); }
-.contact-preview__row:last-child { border-bottom: 0; }
-.contact-preview__row dt { margin: 0 0 2px; font-size: 13px; color: var(--second); }
-.contact-preview__row dd { margin: 0; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
-
+.call-info { margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
+.contact-dialog .call-action { width: 100%; font-size: clamp(16px, 4vw, 20px); padding-inline: 8px; }
 @media (max-width: 520px) {
   .contact-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 20px; }
-  .contact-dialog__actions .btn { flex: 1 1 100%; }
 }
 
 /* END */
@@ -4557,7 +4455,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
   <noscript>
-    <p class="noscript">Для переключения разделов и формы заявки нужен JavaScript. Телефон: <a href="tel:+74991959942">+7 (499) 195-99-42</a>.</p>
+    <p class="noscript">Для переключения разделов и расчёта цены нужен JavaScript. Телефон: <a href="tel:+74991959942">+7 (499) 195-99-42</a>.</p>
   </noscript>
 
   <header class="site-header">
@@ -4588,7 +4486,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </svg>
           <span class="phone__text">+7 (499) 195-99-42</span>
         </a>
-        <button class="btn btn--ghost btn--small" type="button" data-contact="Обратный звонок">Заказать звонок</button>
+        <button class="btn btn--ghost btn--small" type="button" data-contact="Консультация">Связаться</button>
       </div>
     </div>
   </header>
@@ -4850,21 +4748,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <option value="0" selected>УСН «Доходы»</option>
               <option value="1">УСН «Доходы минус расходы»</option>
               <option value="2">ОСНО</option>
-              <option value="3">Патент или другой режим</option>
             </select>
           </div>
 
           <div class="quote-field">
             <label class="quote-label" for="quote-volume">Документы за месяц</label>
             <select class="quote-select" id="quote-volume">
-              <option value="0">Нет деятельности</option>
-              <option value="1" selected>1–10</option>
-              <option value="2">11–30</option>
+              <option value="0" selected>1–10</option>
+              <option value="1">11–20</option>
+              <option value="2">21–30</option>
               <option value="3">31–50</option>
               <option value="4">51–100</option>
               <option value="5">Больше 100</option>
             </select>
-            <p class="quote-hint" id="quote-volume-hint">Посчитайте счета, акты и накладные за месяц.</p>
+            <p class="quote-hint" id="quote-volume-hint">Сложите входящие и исходящие счета, акты, накладные и УПД за месяц.</p>
           </div>
 
           <div class="quote-field">
@@ -4874,11 +4771,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <input class="quote-input" id="quote-staff" type="number" inputmode="numeric" min="0" max="99" step="1" value="0" aria-describedby="quote-staff-hint">
               <button class="quote-step" id="quote-staff-plus" type="button" aria-label="На одного сотрудника больше">+</button>
             </div>
-            <p class="quote-hint" id="quote-staff-hint">Укажите, скольким людям начисляете зарплату. Если их больше 10, цену рассчитаем отдельно.</p>
+            <p class="quote-hint" id="quote-staff-hint">2 000 ₽ в месяц за сотрудника. Если сотрудников больше 10, стоимость скажем по запросу.</p>
             <p class="quote-error" id="quote-staff-error" role="status" hidden></p>
           </div>
 
-          <p class="quote-peek" id="quote-peek">Примерно 7 000 ₽ в месяц</p>
+          <p class="quote-peek" id="quote-peek">7 000 ₽ в месяц</p>
         </form>
 
         <div class="quote-receipt">
@@ -4914,6 +4811,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <ul class="quote-includes" id="quote-includes">
                 <li>Счета, акты и накладные</li>
                 <li>Налоги и отчётность</li>
+                <li>ЭДО</li>
                 <li>Сверка расчётов с контрагентами</li>
               </ul>
 
@@ -4925,8 +4823,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   <span class="quote-total-label">В месяц</span>
                   <strong class="quote-total" id="quote-total" aria-live="polite" aria-atomic="true">7 000 ₽</strong>
                 </div>
-                <p class="quote-note">Пример по открытым ценам. Тарифы агентства ещё не утверждены.</p>
-                <p class="quote-fine">Цены без НДС. Работу с иностранными контрагентами и учёт НДС на УСН оценим отдельно.</p>
               </div>
             </div>
           </div>
@@ -4940,12 +4836,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
 
     <div class="quote-panel" id="quote-panel-once" role="tabpanel" aria-labelledby="rate-once" tabindex="0" hidden>
-      <p class="quote-lead">Примерные цены без НДС. Выберите услугу, чтобы обсудить детали. Тарифы агентства ещё не утверждены.</p>
+      <p class="quote-lead">Выберите услугу, чтобы обсудить задачу и стоимость.</p>
       <div class="quote-groups" id="quote-once-list"></div>
     </div>
 
     <div class="quote-panel" id="quote-panel-it" role="tabpanel" aria-labelledby="rate-it" tabindex="0" hidden>
-      <p class="quote-lead">Примерные цены без НДС. Выберите услугу, чтобы обсудить детали. Тарифы агентства ещё не утверждены.</p>
+      <p class="quote-lead">Выберите услугу, чтобы обсудить задачу и стоимость.</p>
       <div class="quote-groups" id="quote-it-list"></div>
     </div>
   </div>
@@ -5169,7 +5065,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="sheet-dialog__scroll">
         <details class="acc acc--dialog" open>
           <summary><span>Ведение учёта</span><span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
-          <div class="acc__body"><p>Для ИП, ООО, НКО и адвокатов. В 1С проводим первичные документы, счета, акты и УПД. Сверяем расчёты с контрагентами, считаем налоги и сдаём отчётность.</p></div>
+          <div class="acc__body"><p>Для ИП, ООО, АО, НКО и адвокатов. В 1С проводим первичные документы, счета, акты и УПД. Сверяем расчёты с контрагентами, считаем налоги, сдаём отчётность и ведём электронный документооборот (ЭДО).</p></div>
         </details>
         <details class="acc acc--dialog">
           <summary><span>Зарплата и кадровый учёт</span><span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
@@ -5186,10 +5082,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <details class="acc acc--dialog">
           <summary><span>Внешнеэкономическая деятельность</span><span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
           <div class="acc__body"><p>Разберём документы по импорту и экспорту, проверим контракт и отразим операции в учёте. Состав работы уточним по вашим сделкам.</p></div>
-        </details>
-        <details class="acc acc--dialog">
-          <summary><span>Ювелиры</span><span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
-          <div class="acc__body"><p>Помогаем ювелирам вести учёт. Разберём вопросы по постановке на спецучёт в Пробирной палате и работе с Росфинмониторингом.</p></div>
         </details>
       </div>
       <div class="sheet-dialog__foot">
@@ -5449,25 +5341,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="container about__grid">
     <div class="about__intro">
       <h2 id="about-title">Агентство «Ай Эдвайс»</h2>
-      <p>Ведём бухгалтерию предпринимателей, компаний и некоммерческих организаций в Москве и области. Работаем и с теми, у кого особый порядок учёта, в том числе с адвокатами и ювелирами.</p>
-      <p>Например, вы каждый месяц оформляете десятки актов. Бухгалтер проверит, какие данные нужны в документах. Юрий настроит их заполнение из вашей таблицы заказов.</p>
+      <p>Мы работаем в Москве с ИП, ООО, АО, некоммерческими организациями и адвокатами. У нас можно заказать бухгалтерское сопровождение, юридическую помощь и IT-разработку вместе или по отдельности.</p>
+      <p><strong>Бухгалтерия и право.</strong> Помогаем открыть бизнес и выбрать систему налогообложения с учётом доходов и расходов. Ведём и восстанавливаем учёт в 1С, рассчитываем зарплату, сдаём отчётность и сопровождаем ВЭД. Проверяем договоры и налоговые риски, готовим документы для закрытия бизнеса.</p>
+      <p><strong>IT и автоматизация.</strong> Создаём сайты, связываем их с CRM и таблицами. Настраиваем Telegram-ботов для заявок и согласования счетов. Автоматизируем работу в Excel, чтобы из одной записи можно было собрать договор, счёт и акт в привычных программах.</p>
+      <p>Разработкой руководит Юрий Бишель. Он работал бухгалтером и участвовал в разработке сервиса «Финуслуги» Московской биржи.</p>
       <button type="button" class="btn btn--primary" data-contact="Консультация">Обсудить задачу</button>
     </div>
     <div class="about__faq">
       <h3 class="about__faq-title">Частые вопросы</h3>
       <details class="acc acc--line" open>
         <summary>
-          <span>Можно обратиться с одной задачей?</span>
-          <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        </summary>
-        <div class="acc__body"><p>Да. Можно заказать одну декларацию, проверку договора или настройку таблицы в Excel. Ежемесячное обслуживание для этого не понадобится.</p></div>
-      </details>
-      <details class="acc acc--line">
-        <summary>
           <span>Какие документы считать для расчёта цены?</span>
           <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         </summary>
-        <div class="acc__body"><p>Возьмите обычный месяц и сложите количество счетов, актов, накладных и УПД. Например, 12 счетов и 12 актов дают 24 документа. В калькуляторе выберите диапазон 11–30.</p></div>
+        <div class="acc__body"><p>Возьмите обычный месяц и сложите количество входящих и исходящих счетов, актов, накладных и УПД. Например, 12 счетов и 12 актов дают 24 документа. В калькуляторе выберите диапазон 21–30.</p></div>
       </details>
       <details class="acc acc--line">
         <summary>
@@ -5490,20 +5377,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </summary>
         <div class="acc__body"><p>Нет, IT подключаем по желанию. Можно сначала разобраться с учётом, а автоматизацию добавить позже, когда станет ясно, какие операции повторяются чаще всего.</p></div>
       </details>
-      <details class="acc acc--line">
-        <summary>
-          <span>Нужно ли сразу присылать документы?</span>
-          <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        </summary>
-        <div class="acc__body"><p>Нет, хватит описания задачи. Не присылайте доступы к учёту и персональные данные. При необходимости согласуем безопасный канал.</p></div>
-      </details>
-      <details class="acc acc--line">
-        <summary>
-          <span>Безопасно ли проверять заявку в демо?</span>
-          <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        </summary>
-        <div class="acc__body"><p>Да. В демоверсии используются вымышленные данные, а заявки никуда не отправляются. Не указывайте реальный телефон и не присылайте доступы к учёту.</p></div>
-      </details>
     </div>
   </div>
 </section>
@@ -5524,13 +5397,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </a>
       </div>
       <div class="contacts__call">
-        <button class="contacts__btn" type="button" data-contact="Обратный звонок">Заказать звонок</button>
+        <a class="contacts__btn" href="tel:+74991959942">Позвонить в офис</a>
       </div>
     </div>
     <div class="contacts__bottom">
       <p class="contacts__legal">ООО «Агентство „Ай Эдвайс“». ИНН 7715827433. КПП 773401001.</p>
+      <!-- DOMAIN_POLICY -->
       <nav class="footer-nav" aria-label="Меню в подвале"></nav>
-      <p class="contacts__note">Демоверсия. Заявки не отправляются.</p>
+
       <button class="contacts__up" type="button" data-scroll-top>
         <span>Наверх</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5548,60 +5422,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <form class="contact-form" id="contact-form" novalidate autocomplete="off">
-        <div class="contact-dialog__note">
-          <span>Это демоверсия. Данные остаются на устройстве.</span>
-          <button class="contact-example" type="button" data-fill-example>Заполнить пример</button>
-        </div>
-        <div class="field">
-          <label class="field__label" for="contact-topic">Тема обращения</label>
-          <select class="field__control" id="contact-topic" name="topic" required aria-required="true">
-            <option value="">Выберите тему</option>
-            <option value="Обратный звонок">Обратный звонок</option>
-            <option value="Консультация">Консультация</option>
-            <option value="IT-решения">IT-решения</option>
-            <option value="Бухгалтерия">Бухгалтерия</option>
-            <option value="Юридические услуги">Юридические услуги</option>
-          </select>
-          <p class="field__error" id="err-topic" role="alert" hidden></p>
-        </div>
-        <p class="field__subject" id="contact-subject" hidden></p>
-        <div class="field">
-          <label class="field__label" for="contact-name">Имя <span class="field__opt">необязательно</span></label>
-          <input class="field__control" id="contact-name" name="name" type="text" autocomplete="off" maxlength="80" aria-describedby="err-name">
-          <p class="field__error" id="err-name" role="alert" hidden></p>
-        </div>
-        <div class="field">
-          <label class="field__label" for="contact-phone">Телефон <span class="field__req">обязательно</span></label>
-          <input class="field__control" id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="25" required aria-required="true" aria-describedby="phone-hint err-phone">
-          <p class="field__hint" id="phone-hint">Не указывайте настоящий номер.</p>
-          <p class="field__error" id="err-phone" role="alert" hidden></p>
-        </div>
-        <div class="field">
-          <label class="field__label" for="contact-comment">Комментарий <span class="field__opt">необязательно</span></label>
-          <textarea class="field__control field__control--area" id="contact-comment" name="comment" rows="3" maxlength="300" aria-describedby="comment-count err-comment"></textarea>
-          <p class="field__hint field__count" id="comment-count">0 / 300</p>
-          <p class="field__error" id="err-comment" role="alert" hidden></p>
-        </div>
-        <div class="contact-dialog__actions">
-          <button class="btn btn--primary" type="submit">Проверить заявку</button>
-        </div>
-      </form>
-
-      <div class="contact-preview" id="contact-preview" tabindex="-1" hidden>
-        <p class="contact-preview__notice">Это предпросмотр. Заявка не отправлена.</p>
-        <dl class="contact-preview__list">
-          <div class="contact-preview__row"><dt>Тема</dt><dd id="preview-topic"></dd></div>
-          <div class="contact-preview__row" id="preview-subject-row" hidden><dt>Уточнение</dt><dd id="preview-subject"></dd></div>
-          <div class="contact-preview__row"><dt>Имя</dt><dd id="preview-name"></dd></div>
-          <div class="contact-preview__row"><dt>Телефон</dt><dd id="preview-phone"></dd></div>
-          <div class="contact-preview__row"><dt>Комментарий</dt><dd id="preview-comment"></dd></div>
-        </dl>
-        <div class="contact-dialog__actions">
-          <button class="btn btn--primary" type="button" data-preview-back>Вернуться к правке</button>
-          <button class="btn btn--ghost" type="button" data-dialog-close>Закрыть</button>
-        </div>
-      </div>
+      <p class="call-summary" id="contact-subject"></p>
+      <p class="call-info">Позвоните в офис «Ай Эдвайс». Назовите тему обращения, чтобы вас соединили с нужным специалистом.</p>
+      <a class="btn btn--primary call-action" href="tel:+74991959942" aria-label="Позвонить в офис +7 499 195 99 42">+7 (499) 195-99-42</a>
     </div>
   </dialog>
 
@@ -5930,7 +5753,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 ;
-// Демо. Тарифы для обсуждения, не утверждены агентством. Суммы в рублях.
+// Сетка агентства от 31.12.2026. null означает «По запросу».
 const agencyRates = {
   "companies": [
     "ИП",
@@ -5939,13 +5762,12 @@ const agencyRates = {
   "regimes": [
     "УСН «Доходы»",
     "УСН «Доходы минус расходы»",
-    "ОСНО",
-    "Патент или другой режим"
+    "ОСНО"
   ],
   "documents": [
-    "Нет деятельности",
     "1–10",
-    "11–30",
+    "11–20",
+    "21–30",
     "31–50",
     "51–100",
     "Больше 100"
@@ -5954,110 +5776,109 @@ const agencyRates = {
     [
       [
         7000,
-        10000,
-        11800,
-        14500
+        15000,
+        20000,
+        27000
       ],
       [
-        12500,
-        12500,
-        15200,
-        19500
+        15000,
+        20000,
+        25000,
+        35000
       ],
       [
-        13000,
-        13000,
-        16500,
-        23000
+        25000,
+        35000,
+        40000,
+        45000
       ]
     ],
     [
       [
-        9000,
-        10000,
-        11800,
-        14500
+        15000,
+        25000,
+        30000,
+        40000
       ],
       [
-        12500,
-        12500,
-        15200,
-        19500
+        15000,
+        25000,
+        30000,
+        40000
       ],
       [
-        13000,
-        13000,
-        16500,
-        23000
+        25000,
+        35000,
+        40000,
+        45000
       ]
     ]
   ],
-  "inactive": 3500,
-  "payroll": 1000,
+  "payroll": 2000,
   "maxStaff": 10,
   "once": [
     [
       "Подготовка первички",
       "Счёт или акт по готовым данным",
-      240,
-      "за документ",
-      true,
+      null,
+      "",
+      false,
       "Бухгалтерия"
     ],
     [
       "Консультация бухгалтера",
       "Разберём вопрос по учёту или налогам",
-      2000,
-      "за час",
-      true,
+      null,
+      "",
+      false,
       "Бухгалтерия"
     ],
     [
       "Нулевая декларация",
       "Подготовим одну декларацию за выбранный период",
-      4300,
-      "за декларацию",
+      null,
+      "",
       false,
       "Бухгалтерия"
     ],
     [
       "Восстановление учёта",
       "Сначала оценим период и пробелы в документах",
-      16000,
-      "за работу",
-      true,
+      null,
+      "",
+      false,
       "Бухгалтерия"
     ],
     [
       "Проверка договора",
       "Проверим оплату, сроки и ответственность сторон",
-      5000,
-      "за договор",
-      true,
+      null,
+      "",
+      false,
       "Юридические услуги"
     ],
     [
       "Подготовка договора",
       "Составим договор под вашу сделку",
-      8000,
-      "за договор",
-      true,
+      null,
+      "",
+      false,
       "Юридические услуги"
     ],
     [
       "Регистрация ИП",
       "Подготовим комплект документов",
-      7000,
-      "за комплект",
-      true,
+      null,
+      "",
+      false,
       "Юридические услуги"
     ],
     [
       "Регистрация ООО",
       "Подготовим комплект документов",
-      10000,
-      "за комплект",
-      true,
+      null,
+      "",
+      false,
       "Юридические услуги"
     ]
   ],
@@ -6118,18 +5939,15 @@ const agencyRates = {
     if (!R) return individual("rates");
     var c = Number(company), m = Number(mode), v = Number(volume), s = Number(staff);
     if (!isInt(c) || c < 0 || c > R.companies.length - 1) c = 0;
-    if (!isInt(v) || v < 0 || v > R.documents.length - 1) v = 1;
+    if (!isInt(v) || v < 0 || v > 5) v = 0;
     if (!isInt(s) || s < 0) s = 0;
     if (!isInt(m) || m < 0 || m > R.regimes.length - 1) m = 0;
 
-    if (m === 3) return individual("mode");
     if (s > R.maxStaff) return individual("staff");
-    if (v === 5) return individual("volume");
-    if (v === 0) {
-      if (s === 0) return { kind: "inactive", reason: "inactive", base: R.inactive, payroll: 0, total: R.inactive };
-      return individual("inactive-staff");
-    }
-    var base = R.monthly[c][m][v - 1];
+    if (v > 3) return individual("volume");
+    var row = R.monthly && R.monthly[c] && R.monthly[c][m];
+    var base = row && typeof row[v] === "number" && isFinite(row[v]) ? row[v] : null;
+    if (base === null) return individual("volume");
     var payroll = R.payroll * s;
     return { kind: "monthly", reason: "monthly", base: base, payroll: payroll, total: base + payroll };
   }
@@ -6143,21 +5961,23 @@ const agencyRates = {
     return spaces(n, s) + s + "\u20BD";
   }
 
-  function modeLabel(company, mode) {
+  function modeLabel(mode) {
     if (!R) return "";
-    if (mode === 3 && company === 1) return "Другой режим";
     return R.regimes[mode] || "";
   }
 
   function volumePhrase(volume) {
-    if (!R) return "";
-    if (volume === 0) return "без деятельности";
-    if (volume === 5) return "больше 100 документов";
-    return R.documents[volume] + " документов";
+    var opt = volSel && volSel.options[volume];
+    var label = opt ? String(opt.textContent || "").trim() : "";
+    if (!label && R && R.documents) label = R.documents[volume] || "";
+    return label ? label + " документов" : "";
   }
 
   function staffPhrase(staff) {
-    return staff === 0 ? "без сотрудников" : staff + (staff === 1 ? " сотрудник" : staff >= 2 && staff <= 4 ? " сотрудника" : " сотрудников");
+    if (!staff) return "без сотрудников";
+    var last = staff % 10;
+    if (staff % 100 >= 11 && staff % 100 <= 14) return staff + " сотрудников";
+    return staff + (last === 1 ? " сотрудник" : last >= 2 && last <= 4 ? " сотрудника" : " сотрудников");
   }
 
   function cleanSubject(text) {
@@ -6169,13 +5989,18 @@ const agencyRates = {
   function buildSubject(res, st) {
     var comp = R ? R.companies[st.company] : "";
     var total = res.kind === "individual"
-      ? "нужна индивидуальная оценка"
+      ? "по запросу"
       : "итого " + rub(res.total, " ") + " в месяц";
-    return cleanSubject("Расчёт за месяц. " + comp + ", " + modeLabel(st.company, st.mode) + ", " +
+    return cleanSubject("Расчёт за месяц. " + comp + ", " + modeLabel(st.mode) + ", " +
       volumePhrase(st.volume) + ", " + staffPhrase(st.staff) + ", " + total);
   }
 
+  function isPriced(row) {
+    return typeof row[2] === "number" && isFinite(row[2]);
+  }
+
   function itemSubject(row) {
+    if (!isPriced(row)) return cleanSubject(row[0] + ", по запросу");
     return cleanSubject(row[0] + ", " + (row[4] ? "от " : "") + rub(row[2], " ") + " " + row[3]);
   }
 
@@ -6214,8 +6039,9 @@ const agencyRates = {
     main.appendChild(el("span", "quote-item__name", row[0]));
     main.appendChild(el("span", "quote-item__desc", row[1]));
     var side = el("span", "quote-item__side");
-    side.appendChild(el("span", "quote-item__price", (row[4] ? "от " : "") + rub(row[2])));
-    side.appendChild(el("span", "quote-item__unit", row[3]));
+    var priced = isPriced(row);
+    side.appendChild(el("span", "quote-item__price", priced ? (row[4] ? "от " : "") + rub(row[2]) : "По запросу"));
+    if (priced) side.appendChild(el("span", "quote-item__unit", row[3]));
     btn.appendChild(main);
     btn.appendChild(side);
     btn.appendChild(arrowSvg());
@@ -6272,36 +6098,28 @@ const agencyRates = {
     cta: document.getElementById("quote-cta")
   };
 
-  var st = { company: 0, mode: 0, volume: 1, staff: 0 };
+  var st = { company: 0, mode: 0, volume: 0, staff: 0 };
   var lastTotal = "";
 
   function includesFor(res, stf) {
     if (res.kind === "individual") {
       var items = [];
       switch (res.reason) {
-        case "mode":
-          items.push(stf.company === 1 ? "Другой режим оценим отдельно." : "Патент и другой режим оценим отдельно.");
-          break;
         case "staff":
-          items.push("Больше 10 сотрудников оценим отдельно.");
+          items.push("Свыше 10 сотрудников — стоимость по запросу.");
           break;
         case "volume":
-          items.push("Больше 100 документов оценим отдельно.");
-          break;
-        case "inactive-staff":
-          items.push("Нет деятельности, но есть сотрудники. Оценим отдельно.");
+          items.push("Свыше 50 документов — стоимость по запросу.");
           break;
         default:
-          items.push("Оценим отдельно.");
+          items.push("Цену скажем по запросу.");
       }
       items.push("Расскажите, что хотите поручить бухгалтеру.");
       return items;
     }
-    if (res.kind === "inactive") {
-      return ["Уточним, какие отчёты нужны", "Подготовим и сдадим их", "Ответим на вопросы по отчётности"];
-    }
-    var list = ["Счета, акты и накладные", "Налоги и отчётность"];
-    list.push(stf.staff > 0 ? "Зарплата и кадры по сотрудникам" : "Сверка расчётов с контрагентами");
+    var list = ["Счета, акты и накладные", "Налоги и отчётность", "ЭДО"];
+    list.push("Сверка расчётов с контрагентами");
+    if (stf.staff > 0) list.push("Зарплата и кадры");
     return list;
   }
 
@@ -6326,7 +6144,7 @@ const agencyRates = {
       totalText = rub(res.total);
     }
     if (els.meta) {
-      els.meta.textContent = [R.companies[st.company], modeLabel(st.company, st.mode),
+      els.meta.textContent = [R.companies[st.company], modeLabel(st.mode),
         volumePhrase(st.volume), staffPhrase(st.staff)].join(", ");
     }
     if (els.base) els.base.textContent = baseText;
@@ -6340,8 +6158,8 @@ const agencyRates = {
     }
     if (els.peek) {
       els.peek.textContent = res.kind === "individual"
-        ? "По запросу, оценим отдельно"
-        : "Примерно " + totalText + " в месяц";
+        ? "Стоимость по запросу"
+        : totalText + " в месяц";
     }
     if (els.cta) els.cta.setAttribute("data-subject", buildSubject(res, st));
     var calendar = document.getElementById("quote-calendar");
@@ -6367,10 +6185,11 @@ const agencyRates = {
   }
 
   function syncModeOptions() {
-    if (!modeSel || !R) return;
-    var opt = modeSel.options[3];
-    if (!opt) return;
-    opt.textContent = modeLabel(st.company, 3);
+    if (!modeSel || !R || !R.regimes) return;
+    while (modeSel.options.length > R.regimes.length) modeSel.remove(modeSel.options.length - 1);
+    for (var i = 0; i < modeSel.options.length; i++) {
+      if (R.regimes[i]) modeSel.options[i].textContent = R.regimes[i];
+    }
   }
 
   function readCompany() {
@@ -6382,7 +6201,7 @@ const agencyRates = {
   if (form && modeSel && volSel && staffInput && els.total && R) {
     st.company = readCompany();
     st.mode = modeSel.selectedIndex >= 0 ? modeSel.selectedIndex : 0;
-    st.volume = volSel.selectedIndex >= 0 ? volSel.selectedIndex : 1;
+    st.volume = volSel.selectedIndex >= 0 ? volSel.selectedIndex : 0;
     st.staff = 0;
     syncModeOptions();
     renderMonth(true);
@@ -6404,7 +6223,7 @@ const agencyRates = {
     });
 
     volSel.addEventListener("change", function () {
-      st.volume = volSel.selectedIndex >= 0 ? volSel.selectedIndex : 1;
+      st.volume = volSel.selectedIndex >= 0 ? volSel.selectedIndex : 0;
       renderMonth(false);
     });
 
@@ -7614,281 +7433,27 @@ const agencyRates = {
 ;
 (function () {
   "use strict";
-
-  var TOPICS = ["Обратный звонок", "Консультация", "IT-решения", "Бухгалтерия", "Юридические услуги"];
-  var FORBIDDEN = /[<>{}[\]\\|^~`]/;
-  var CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
-  var BAD_NAME_MSG = "Уберите запрещённые символы: < > { } [ ] \\ | ^ ~ `.";
-  var BAD_COMMENT_MSG = "Уберите запрещённые символы: < > { } [ ] \\ | ^ ~ `.";
-
   var dialog = document.getElementById("contact-dialog");
-  var form = document.getElementById("contact-form");
-  if (!dialog || !form) return;
-
-  var preview = document.getElementById("contact-preview");
-  var els = {
-    title: document.getElementById("contact-title"),
-    subject: document.getElementById("contact-subject"),
-    topic: document.getElementById("contact-topic"),
-    name: document.getElementById("contact-name"),
-    phone: document.getElementById("contact-phone"),
-    comment: document.getElementById("contact-comment"),
-    count: document.getElementById("comment-count"),
-    previewTopic: document.getElementById("preview-topic"),
-    previewSubject: document.getElementById("preview-subject"),
-    previewSubjectRow: document.getElementById("preview-subject-row"),
-    previewName: document.getElementById("preview-name"),
-    previewPhone: document.getElementById("preview-phone"),
-    previewComment: document.getElementById("preview-comment")
-  };
-
-  var opener = null;
-  var subject = "";
-  var subjectTopic = "";
-
-  function setError(field, message) {
-    var input = document.getElementById("contact-" + field);
-    var output = document.getElementById("err-" + field);
-    if (!output) return;
-    if (message) {
-      output.textContent = message;
-      output.hidden = false;
-      if (input) input.setAttribute("aria-invalid", "true");
-    } else {
-      output.textContent = "";
-      output.hidden = true;
-      if (input) input.removeAttribute("aria-invalid");
+  var subject = document.getElementById("contact-subject");
+  if (!dialog || !subject) return;
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-contact]");
+    if (!trigger || dialog.open) return;
+    event.preventDefault();
+    if (!dialog.showModal) {
+      location.hash = "contacts";
+      return;
     }
-  }
-
-  function clearErrors() {
-    ["topic", "name", "phone", "comment"].forEach(function (field) {
-      setError(field, "");
-    });
-  }
-
-  function updateCount() {
-    if (els.count) els.count.textContent = els.comment.value.length + " / 300";
-  }
-
-  function syncSubject() {
-    var active = !!subject && els.topic.value === subjectTopic;
-    if (!els.subject) return;
-    els.subject.textContent = active ? "Уточнение: " + subject : "";
-    els.subject.hidden = !active;
-  }
-
-  function hasForbidden(value) {
-    return FORBIDDEN.test(value) || CONTROL.test(value);
-  }
-
-  function normalizePhone(raw) {
-    var value = raw.trim();
-    if (value === "") return { error: "empty" };
-    if (!/^\+?[0-9()\-\s]+$/.test(value)) return { error: "chars" };
-    var digits = value.replace(/\D/g, "");
-    if (digits.length === 11 && (digits.charAt(0) === "7" || digits.charAt(0) === "8")) {
-      digits = digits.slice(1);
-    }
-    if (value.startsWith("+") && (!value.startsWith("+7") || value.replace(/\D/g, "").length !== 11)) return { error: "format" };
-    if (digits.length !== 10) return { error: "format" };
-    return {
-      value: "+7 (" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6, 8) + "-" + digits.slice(8, 10)
-    };
-  }
-
-  function validate() {
-    var errors = [];
-
-    var topic = els.topic.value;
-    if (TOPICS.indexOf(topic) === -1) {
-      errors.push(["topic", "Выберите тему обращения."]);
-    }
-
-    var name = els.name.value.replace(/\s+/g, " ").trim();
-    if (hasForbidden(name)) {
-      errors.push(["name", BAD_NAME_MSG]);
-    } else if (name.length > 80) {
-      errors.push(["name", "Имя длиннее 80 символов."]);
-    }
-
-    var phoneRaw = els.phone.value;
-    var phone = normalizePhone(phoneRaw);
-    if (phone.error === "empty") {
-      errors.push(["phone", "Укажите телефон для связи."]);
-    } else if (phone.error === "chars") {
-      errors.push(["phone", "В номере допустимы только цифры, пробелы, скобки, дефис и знак +."]);
-    } else if (phone.error === "format") {
-      errors.push(["phone", "Введите российский номер: +7 и 10 цифр."]);
-    }
-
-    var comment = els.comment.value.replace(/\r\n/g, "\n").trim();
-    if (hasForbidden(comment)) {
-      errors.push(["comment", BAD_COMMENT_MSG]);
-    } else if (comment.length > 300) {
-      errors.push(["comment", "Комментарий длиннее 300 символов."]);
-    }
-
-    return {
-      errors: errors,
-      values: {
-        topic: topic,
-        subject: subject && topic === subjectTopic ? subject : "",
-        name: name,
-        phone: phone.value || "",
-        comment: comment
-      }
-    };
-  }
-
-  function resetForm() {
-    form.reset();
-    clearErrors();
-    updateCount();
-    form.hidden = false;
-    preview.hidden = true;
-    els.previewTopic.textContent = "";
-    els.previewSubject.textContent = "";
-    els.previewSubjectRow.hidden = true;
-    els.previewName.textContent = "";
-    els.previewPhone.textContent = "";
-    els.previewComment.textContent = "";
-    subject = "";
-    subjectTopic = "";
-    els.subject.textContent = "";
-    els.subject.hidden = true;
-    dialog.scrollTop = 0;
-  }
-
-  function handleClosed() {
-    document.documentElement.classList.remove("dialog-open");
-    resetForm();
-    var back = opener;
-    opener = null;
-    if (back && document.contains(back) && typeof back.focus === "function") {
-      back.focus({ preventScroll: true });
-    }
-  }
-
-  function closeDialog() {
-    if (!dialog.open) return;
-    dialog.close();
-    if (!dialog.open) handleClosed();
-  }
-
-  function openDialog(trigger) {
-    if (dialog.open) return;
-    var rawTopic = trigger.getAttribute("data-contact") || "";
-    var topic = TOPICS.indexOf(rawTopic) !== -1 ? rawTopic : "Консультация";
-    var nextSubject = (trigger.getAttribute("data-subject") || "").trim();
-    if (hasForbidden(nextSubject)) nextSubject = "";
-    opener = trigger.closest("dialog.sheet-dialog") ? document.activeElement : trigger;
-
-    resetForm();
-    subject = nextSubject;
-    subjectTopic = topic;
-    els.title.textContent = topic === "Обратный звонок" ? "Заказать звонок" : "Обсудить задачу";
-    els.topic.value = topic;
-    syncSubject();
+    subject.textContent = trigger.dataset.subject || trigger.dataset.contact;
+    dialog.showModal();
     document.documentElement.classList.add("dialog-open");
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-    if (els.topic) els.topic.focus({ preventScroll: true });
-  }
-
-  function fillExample() {
-    if (TOPICS.indexOf(els.topic.value) === -1) els.topic.value = "Консультация";
-    els.name.value = "Анна";
-    els.phone.value = "+7 (000) 000-00-00";
-    els.comment.value = els.topic.value === "IT-решения" ? "Хочу увидеть пример на тестовых данных." : "Что подготовить к первой встрече?";
-    clearErrors();
-    updateCount();
-    form.querySelector('button[type="submit"]').focus();
-  }
-
-  function showPreview(values) {
-    els.previewTopic.textContent = values.topic;
-    els.previewSubject.textContent = values.subject;
-    els.previewSubjectRow.hidden = !values.subject;
-    els.previewName.textContent = values.name || "Не указано";
-    els.previewPhone.textContent = values.phone;
-    els.previewComment.textContent = values.comment || "Не указан";
-    form.hidden = true;
-    preview.hidden = false;
-    dialog.scrollTop = 0;
-    if (typeof preview.focus === "function") preview.focus({ preventScroll: true });
-  }
-
-  function showFormAgain() {
-    preview.hidden = true;
-    form.hidden = false;
-    dialog.scrollTop = 0;
-    els.phone.focus({ preventScroll: true });
-  }
-
-  els.topic.addEventListener("change", function () {
-    syncSubject();
+    dialog.querySelector("a[href^='tel:']").focus({preventScroll:true});
   });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var result = validate();
-    ["topic", "name", "phone", "comment"].forEach(function (field) {
-      setError(field, "");
-    });
-    if (result.errors.length) {
-      result.errors.forEach(function (item) {
-        setError(item[0], item[1]);
-      });
-      var first = document.getElementById("contact-" + result.errors[0][0]);
-      if (first) first.focus();
-      return;
-    }
-    showPreview(result.values);
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog || event.target.closest("[data-dialog-close]")) dialog.close();
   });
-
-  ["topic", "name", "phone", "comment"].forEach(function (field) {
-    var input = document.getElementById("contact-" + field);
-    if (!input) return;
-    input.addEventListener("input", function () {
-      setError(field, "");
-      updateCount();
-    });
-    input.addEventListener("change", function () {
-      setError(field, "");
-    });
-  });
-
-  document.addEventListener("click", function (e) {
-    var target = e.target;
-    var trigger = target && target.closest ? target.closest("[data-contact]") : null;
-    if (!trigger) return;
-    e.preventDefault();
-    openDialog(trigger);
-  });
-
-  dialog.addEventListener("click", function (e) {
-    var target = e.target;
-    if (target === dialog) {
-      closeDialog();
-      return;
-    }
-    var closer = target && target.closest ? target.closest("[data-dialog-close]") : null;
-    if (closer) {
-      closeDialog();
-      return;
-    }
-    var fill = target && target.closest ? target.closest("[data-fill-example]") : null;
-    if (fill) {
-      fillExample();
-      return;
-    }
-    var back = target && target.closest ? target.closest("[data-preview-back]") : null;
-    if (back) showFormAgain();
-  });
-
   dialog.addEventListener("close", function () {
-    if (!dialog.open) handleClosed();
+    if (!dialog.open) document.documentElement.classList.remove("dialog-open");
   });
 })();
 
